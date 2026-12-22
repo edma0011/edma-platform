@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDMA | إدما | Εντμα — منصة حرة في الشأن المسيحي السوري والعالمي</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Amiri & Cairo (Arabic) + Cinzel, Cormorant Garamond & Inter (EN/EL) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;500;600;700;800&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        crimson: {
+                            DEFAULT: '#6E0D14',
+                            royal: '#800020',
+                            deep: '#4A080C',
+                            dark: '#330407'
+                        },
+                        gold: {
+                            DEFAULT: '#C9A227',
+                            antique: '#D4AF37',
+                            dark: '#B8912F',
+                            light: '#E6C665',
+                            pale: '#F4E7BC'
+                        },
+                        ivory: {
+                            DEFAULT: '#FAF6F0',
+                            card: '#FFFFFF',
+                            muted: '#F2EBE0'
+                        },
+                        charcoal: '#231C1A'
+                    },
+                    fontFamily: {
+                        arabicSans: ['Cairo', 'sans-serif'],
+                        arabicSerif: ['Amiri', 'serif'],
+                        display: ['Cinzel', 'serif'],
+                        editorial: ['Cormorant Garamond', 'serif'],
+                        latinSans: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FAF6F0;
+            color: #231C1A;
+            font-family: 'Cairo', 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        html[lang="en"] body,
+        html[lang="el"] body {
+            font-family: 'Inter', 'Cairo', sans-serif;
+        }
+
+        .editorial-heading {
+            font-family: 'Amiri', 'Cormorant Garamond', serif;
+        }
+
+        html[lang="en"] .editorial-heading,
+        html[lang="el"] .editorial-heading {
+            font-family: 'Cormorant Garamond', 'Cinzel', serif;
+        }
+
+        /* Hero subtle royal pattern */
+        .imperial-hero {
+            background:
+                radial-gradient(circle at 20% 20%, rgba(212, 175, 55, 0.14), transparent 45%),
+                radial-gradient(circle at 80% 80%, rgba(128, 0, 32, 0.55), transparent 50%),
+                linear-gradient(135deg, #330407 0%, #4A080C 38%, #6E0D14 100%);
+            position: relative;
+        }
+
+        .imperial-hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(rgba(212, 175, 55, 0.04) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(212, 175, 55, 0.04) 1px, transparent 1px);
+            background-size: 44px 44px;
+            pointer-events: none;
+        }
+
+        .logo-ring {
+            box-shadow: 0 0 0 3px #D4AF37, 0 0 0 6px rgba(74, 8, 12, 0.8), 0 12px 28px rgba(0, 0, 0, 0.45);
+        }
+
+        .byzantine-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            max-width: 300px;
+            margin: 1rem auto 1.5rem;
+        }
+
+        .byzantine-divider::before,
+        .byzantine-divider::after {
+            content: '';
+            height: 1px;
+            flex: 1;
+            background: linear-gradient(to right, transparent, #C9A227, transparent);
+        }
+
+        /* Tab panel transitions */
+        .tab-panel {
+            display: none;
+            animation: fadeSlideIn 0.35s ease;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeSlideIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Modal animation */
+        .modal-open {
+            display: flex !important;
+            animation: modalFade 0.25s ease;
+        }
+
+        @keyframes modalFade {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .gold-card {
+            background: #FFFFFF;
+            border: 1px solid rgba(201, 162, 39, 0.28);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        .gold-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(201, 162, 39, 0.7);
+            box-shadow: 0 14px 30px rgba(74, 8, 12, 0.08);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- ==================== HEADER & NAVIGATION ==================== -->
+    <header class="sticky top-0 z-50 bg-crimson-deep/95 backdrop-blur-md border-b-2 border-gold/60 shadow-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Always keep header flex in LTR internally so the logo sits prominently on the TOP-LEFT corner across all languages -->
+            <div class="flex items-center justify-between gap-4 py-3" dir="ltr">
+
+                <!-- Prominent Logo + Platform Name (Top-Left Corner) -->
+                <button type="button" onclick="switchTab('home')" class="flex items-center gap-3 sm:gap-4 group text-left focus:outline-none">
+                    <div class="relative flex-shrink-0">
+                        <img
+                            id="headerLogoImg"
+                            src="logo.jpg"
+                            alt="EDMA - إدما - Εντμα"
+                            onerror="handleLogoFallback(this)"
+                            class="w-16 h-16 sm:w-20 sm:h-20 md:w-[88px] md:h-[88px] rounded-full object-cover bg-crimson-dark logo-ring transition-transform duration-300 group-hover:scale-105"
+                        >
+                    </div>
+                    <div class="flex flex-col leading-tight">
+                        <div class="flex flex-wrap items-baseline gap-1.5 sm:gap-2">
+                            <span class="editorial-heading font-bold text-xl sm:text-2xl md:text-[26px] text-gold-pale">إدما</span>
+                            <span class="text-gold/50 text-sm">/</span>
+                            <span class="font-display font-bold text-lg sm:text-xl md:text-[22px] text-gold-antique tracking-wide">Εντμα</span>
+                        </div>
+                        <span class="font-display text-xs sm:text-sm tracking-[0.32em] text-gold-light uppercase mt-0.5">EDMA</span>
+                    </div>
+                </button>
+
+                <!-- Desktop Navigation Tabs -->
+                <nav class="hidden lg:flex items-center gap-1 xl:gap-2" aria-label="Primary Navigation">
+                    <button type="button" onclick="switchTab('home')" data-tab-btn="home" data-i18n="nav.home" class="nav-tab px-4 py-2 rounded-lg text-sm font-semibold transition-all text-gold-pale border-b-2 border-gold-antique">الرئيسية</button>
+                    <button type="button" onclick="switchTab('articles')" data-tab-btn="articles" data-i18n="nav.articles" class="nav-tab px-4 py-2 rounded-lg text-sm font-semibold transition-all text-ivory/85 hover:text-gold-light">المقالات</button>
+                    <button type="button" onclick="switchTab('news')" data-tab-btn="news" data-i18n="nav.news" class="nav-tab px-4 py-2 rounded-lg text-sm font-semibold transition-all text-ivory/85 hover:text-gold-light">الأخبار</button>
+                    <button type="button" onclick="switchTab('about')" data-tab-btn="about" data-i18n="nav.about" class="nav-tab px-4 py-2 rounded-lg text-sm font-semibold transition-all text-ivory/85 hover:text-gold-light">معلومات عني</button>
+                    <button type="button" onclick="switchTab('contact')" data-tab-btn="contact" data-i18n="nav.contact" class="nav-tab ml-2 px-5 py-2.5 rounded-full text-sm font-bold bg-gradient-to-r from-gold-dark via-gold to-gold-light text-crimson-dark hover:shadow-lg hover:shadow-gold/25 transition-all">للتواصل</button>
+                </nav>
+
+                <!-- Right Controls: Language Switcher + Mobile Menu Button -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Language Switcher -->
+                    <div class="flex items-center bg-crimson-dark/90 border border-gold/40 rounded-full p-1 gap-0.5" role="group" aria-label="Language Switcher">
+                        <button type="button" onclick="setLanguage('ar')" data-lang-btn="ar" class="lang-btn px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-bold transition-all bg-gold text-crimson-dark">AR</button>
+                        <button type="button" onclick="setLanguage('en')" data-lang-btn="en" class="lang-btn px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-bold transition-all text-ivory/85 hover:text-gold-light">EN</button>
+                        <button type="button" onclick="setLanguage('el')" data-lang-btn="el" class="lang-btn px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-bold transition-all text-ivory/85 hover:text-gold-light">EL</button>
+                    </div>
+
+                    <!-- Mobile Hamburger Button -->
+                    <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl border border-gold/40 text-gold-light hover:bg-crimson-royal/60 transition-colors">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-crimson-dark border-t border-gold/30 px-4 py-4 space-y-2">
+            <button type="button" onclick="switchTab('home', true)" data-i18n="nav.home" class="mobile-tab w-full text-start px-4 py-3 rounded-xl text-sm font-semibold text-gold-pale bg-crimson/70">الرئيسية</button>
+            <button type="button" onclick="switchTab('articles', true)" data-i18n="nav.articles" class="mobile-tab w-full text-start px-4 py-3 rounded-xl text-sm font-semibold text-ivory/90 hover:bg-crimson/60">المقالات</button>
+            <button type="button" onclick="switchTab('news', true)" data-i18n="nav.news" class="mobile-tab w-full text-start px-4 py-3 rounded-xl text-sm font-semibold text-ivory/90 hover:bg-crimson/60">الأخبار</button>
+            <button type="button" onclick="switchTab('about', true)" data-i18n="nav.about" class="mobile-tab w-full text-start px-4 py-3 rounded-xl text-sm font-semibold text-ivory/90 hover:bg-crimson/60">معلومات عني</button>
+            <button type="button" onclick="switchTab('contact', true)" data-i18n="nav.contact" class="mobile-tab w-full text-center px-4 py-3 rounded-xl text-sm font-bold bg-gold text-crimson-dark mt-1">للتواصل</button>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT (TABBED SECTIONS) ==================== -->
+    <main class="flex-1">
+
+        <!-- 1. HOME TAB (الرئيسية) -->
+        <section id="tab-home" class="tab-panel active">
+            <!-- Hero Banner -->
+            <div class="imperial-hero text-ivory border-b-4 border-gold">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-22 md:py-24 relative z-10">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                        <!-- Mission Copy -->
+                        <div class="lg:col-span-7 text-center lg:text-start">
+                            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-crimson-dark/80 border border-gold/45 text-gold-light text-xs sm:text-sm font-semibold mb-6">
+                                <i class="fa-solid fa-feather-pointed"></i>
+                                <span data-i18n="hero.badge">منصة حقوقية وفكرية مستقلة</span>
+                            </span>
+                            <h1 class="editorial-heading text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight mb-5">
+                                <span data-i18n="hero.title1">منبر حر للمقالات والتحليلات في</span>
+                                <span data-i18n="hero.title2" class="block text-gold-antique mt-2">الشأن المسيحي السوري والعالمي</span>
+                            </h1>
+                            <p data-i18n="hero.desc" class="text-base sm:text-lg text-ivory/85 leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
+                                منصة نشر شخصية تقودها ناشطة حقوقية وسياسية مسيحية، مكرسة لتوثيق القضايا المصيرية، الدفاع عن الحريات الدينية، وتعزيز المواطنة المتساوية في سوريا والعالم.
+                            </p>
+                            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4">
+                                <button type="button" onclick="switchTab('articles')" class="px-7 py-3.5 rounded-full bg-gradient-to-r from-gold-dark via-gold to-gold-light text-crimson-dark font-bold text-sm sm:text-base shadow-lg hover:shadow-gold/30 hover:-translate-y-0.5 transition-all flex items-center gap-2">
+                                    <i class="fa-solid fa-book-open"></i>
+                                    <span data-i18n="hero.ctaArticles">تصفح المقالات</span>
+                                </button>
+                                <button type="button" onclick="switchTab('about')" class="px-7 py-3.5 rounded-full border-2 border-gold/75 text-gold-pale font-bold text-sm sm:text-base hover:bg-gold/15 hover:-translate-y-0.5 transition-all flex items-center gap-2">
+                                    <i class="fa-solid fa-user-pen"></i>
+                                    <span data-i18n="hero.ctaAbout">تعرف عليّ</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Featured Latest Article Card -->
+                        <div class="lg:col-span-5">
+                            <div class="bg-crimson-dark/85 backdrop-blur-sm border border-gold/50 rounded-2xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+                                <div class="flex items-center justify-between text-xs text-gold-light mb-4">
+                                    <span class="px-3 py-1 rounded-full bg-crimson-royal/80 border border-gold/35 font-semibold">
+                                        <i class="fa-solid fa-star text-[10px] mx-1"></i>
+                                        <span data-i18n="hero.featuredBadge">أحدث مقال مميز</span>
+                                    </span>
+                                    <span id="featuredDate" class="text-ivory/75">22 ديسمبر 2026</span>
+                                </div>
+                                <h2 id="featuredTitle" class="editorial-heading text-2xl sm:text-3xl font-bold text-gold-pale leading-snug mb-4"></h2>
+                                <p id="featuredExcerpt" class="text-sm text-ivory/80 leading-relaxed mb-6"></p>
+                                <div class="flex items-center justify-between pt-4 border-t border-gold/25">
+                                    <span id="featuredReadTime" class="text-xs text-ivory/70"></span>
+                                    <button type="button" id="featuredReadBtn" class="text-sm font-bold text-gold-light hover:text-gold-pale transition-colors flex items-center gap-1.5">
+                                        <span data-i18n="hero.readFull">اقرأ المقال كاملاً</span>
+                                        <i class="fa-solid fa-arrow-left text-xs dir-arrow"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Overview Cards -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="gold-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-crimson/10 text-crimson flex items-center justify-center text-xl mb-4">
+                                <i class="fa-solid fa-scroll"></i>
+                            </div>
+                            <h3 data-i18n="home.card1Title" class="editorial-heading text-2xl font-bold text-crimson-deep mb-2">مقالات وتحليلات معمّقة</h3>
+                            <p data-i18n="home.card1Desc" class="text-sm text-charcoal/75 leading-relaxed mb-5">كتابات رأي وتقارير سياسية وحقوقية حول مستقبل الوجود المسيحي في سوريا والمشرق والعالم.</p>
+                        </div>
+                        <button type="button" onclick="switchTab('articles')" class="text-sm font-bold text-crimson hover:text-gold-dark flex items-center gap-1.5 w-fit">
+                            <span data-i18n="home.card1Link">انتقل إلى المقالات</span>
+                            <i class="fa-solid fa-arrow-left text-xs dir-arrow"></i>
+                        </button>
+                    </div>
+
+                    <div class="gold-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-gold/20 text-crimson-deep flex items-center justify-center text-xl mb-4">
+                                <i class="fa-solid fa-newspaper"></i>
+                            </div>
+                            <h3 data-i18n="home.card2Title" class="editorial-heading text-2xl font-bold text-crimson-deep mb-2">الأخبار والبيانات</h3>
+                            <p data-i18n="home.card2Desc" class="text-sm text-charcoal/75 leading-relaxed mb-5">متابعة زمنية لأبرز التطورات الميدانية، البيانات الحقوقية، والمبادرات الدولية ذات الصلة.</p>
+                        </div>
+                        <button type="button" onclick="switchTab('news')" class="text-sm font-bold text-crimson hover:text-gold-dark flex items-center gap-1.5 w-fit">
+                            <span data-i18n="home.card2Link">استعرض الأخبار</span>
+                            <i class="fa-solid fa-arrow-left text-xs dir-arrow"></i>
+                        </button>
+                    </div>
+
+                    <div class="gold-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-crimson/10 text-crimson flex items-center justify-center text-xl mb-4">
+                                <i class="fa-solid fa-scale-balanced"></i>
+                            </div>
+                            <h3 data-i18n="home.card3Title" class="editorial-heading text-2xl font-bold text-crimson-deep mb-2">الدعوة الحقوقية والتواصل</h3>
+                            <p data-i18n="home.card3Desc" class="text-sm text-charcoal/75 leading-relaxed mb-5">انفتاح على التعاون الصحفي، المبادرات الإنسانية، والندوات الدولية للدفاع عن كرامة الإنسان.</p>
+                        </div>
+                        <button type="button" onclick="switchTab('contact')" class="text-sm font-bold text-crimson hover:text-gold-dark flex items-center gap-1.5 w-fit">
+                            <span data-i18n="home.card3Link">تواصل الآن</span>
+                            <i class="fa-solid fa-arrow-left text-xs dir-arrow"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. ARTICLES TAB (المقالات) -->
+        <section id="tab-articles" class="tab-panel py-14 sm:py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-10">
+                    <span data-i18n="articles.kicker" class="text-crimson font-bold text-xs sm:text-sm tracking-widest uppercase">المنبر الفكري</span>
+                    <h2 data-i18n="articles.title" class="editorial-heading text-3xl sm:text-5xl font-bold text-crimson-deep mt-2">المقالات والتحليلات</h2>
+                    <div class="byzantine-divider">
+                        <i class="fa-solid fa-cross text-gold-dark text-sm"></i>
+                    </div>
+                    <p data-i18n="articles.subtitle" class="text-sm sm:text-base text-charcoal/75 max-w-2xl mx-auto">
+                        مقالات شخصية موثقة تتناول الشأن المسيحي السوري والعالمي من منظور حقوقي وسياسي مستقل.
+                    </p>
+                </div>
+
+                <!-- Category Filters & Add Draft Button -->
+                <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-10 pb-6 border-b border-gold/30">
+                    <div class="flex flex-wrap items-center justify-center gap-2">
+                        <button type="button" data-filter="all" data-i18n="filter.all" class="filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-crimson text-gold-pale border border-crimson transition-all">الكل</button>
+                        <button type="button" data-filter="syria" data-i18n="filter.syria" class="filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-charcoal/80 border border-gold/35 hover:border-crimson hover:text-crimson transition-all">سوريا</button>
+                        <button type="button" data-filter="global" data-i18n="filter.global" class="filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-charcoal/80 border border-gold/35 hover:border-crimson hover:text-crimson transition-all">عالمي</button>
+                        <button type="button" data-filter="rights" data-i18n="filter.rights" class="filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-charcoal/80 border border-gold/35 hover:border-crimson hover:text-crimson transition-all">حقوق الإنسان</button>
+                    </div>
+
+                    <button type="button" onclick="openDraftModal()" class="px-5 py-2.5 rounded-full bg-white border-2 border-gold-dark text-crimson-deep font-bold text-sm hover:bg-gold-pale/45 transition-all flex items-center gap-2 shadow-sm">
+                        <i class="fa-solid fa-plus text-gold-dark"></i>
+                        <span data-i18n="articles.addBtn">+ إضافة مسودة مقال</span>
+                    </button>
+                </div>
+
+                <!-- Articles Grid -->
+                <div id="articlesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+            </div>
+        </section>
+
+        <!-- 3. NEWS TAB (الأخبار) -->
+        <section id="tab-news" class="tab-panel py-14 sm:py-20 bg-ivory-muted/70">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <span data-i18n="news.kicker" class="text-crimson font-bold text-xs sm:text-sm tracking-widest uppercase">المتابعة اليومية</span>
+                    <h2 data-i18n="news.title" class="editorial-heading text-3xl sm:text-5xl font-bold text-crimson-deep mt-2">الأخبار والتحديثات</h2>
+                    <div class="byzantine-divider">
+                        <i class="fa-solid fa-newspaper text-gold-dark text-sm"></i>
+                    </div>
+                    <p data-i18n="news.subtitle" class="text-sm sm:text-base text-charcoal/75 max-w-2xl mx-auto">
+                        آخر الأخبار، البيانات الرسمية، والتقارير المتعلقة بالمجتمعات المسيحية في سوريا والعالم.
+                    </p>
+                </div>
+
+                <!-- Chronological News Feed -->
+                <div id="newsFeed" class="space-y-5"></div>
+            </div>
+        </section>
+
+        <!-- 4. ABOUT ME TAB (معلومات عني) -->
+        <section id="tab-about" class="tab-panel py-14 sm:py-20">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+                    <!-- Profile Visual Frame -->
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="p-3 rounded-3xl bg-gradient-to-br from-gold-light via-gold-dark to-crimson border border-gold/60 shadow-2xl w-full max-w-sm">
+                            <div class="rounded-2xl overflow-hidden bg-crimson-deep aspect-[4/5] relative flex flex-col items-center justify-center p-6 text-center">
+                                <img
+                                    src="logo.jpg"
+                                    alt="EDMA Seal"
+                                    onerror="handleLogoFallback(this)"
+                                    class="w-40 h-40 rounded-full object-cover border-2 border-gold-antique shadow-2xl mb-6 bg-crimson-dark"
+                                >
+                                <div class="editorial-heading text-3xl font-bold text-gold-pale">إدما | Εντμα</div>
+                                <div class="font-display text-sm tracking-[0.35em] text-gold-antique mt-1 mb-4">EDMA</div>
+                                <div class="w-16 h-px bg-gold/60 mb-4"></div>
+                                <p data-i18n="about.badge" class="text-xs sm:text-sm text-ivory/85 font-medium">ناشطة حقوقية وسياسية مسيحية</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Biography & Advocacy -->
+                    <div class="lg:col-span-7">
+                        <span data-i18n="about.kicker" class="text-crimson font-bold text-xs sm:text-sm tracking-widest uppercase">معلومات عني</span>
+                        <h2 data-i18n="about.title" class="editorial-heading text-3xl sm:text-5xl font-bold text-crimson-deep mt-2 mb-6">صوت مستقل للدفاع عن الحقوق والهوية</h2>
+                        <p data-i18n="about.p1" class="text-base sm:text-lg text-charcoal/90 leading-relaxed mb-5"></p>
+                        <p data-i18n="about.p2" class="text-sm sm:text-base text-charcoal/75 leading-relaxed mb-8"></p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="gold-card rounded-2xl p-5">
+                                <div class="flex items-center gap-3 mb-2">
+                                    <span class="w-9 h-9 rounded-lg bg-crimson/10 text-crimson flex items-center justify-center"><i class="fa-solid fa-scale-balanced"></i></span>
+                                    <h3 data-i18n="about.v1Title" class="font-bold text-crimson-deep text-sm">الحقوق والحريات الدينية</h3>
+                                </div>
+                                <p data-i18n="about.v1Desc" class="text-xs text-charcoal/70 leading-relaxed"></p>
+                            </div>
+
+                            <div class="gold-card rounded-2xl p-5">
+                                <div class="flex items-center gap-3 mb-2">
+                                    <span class="w-9 h-9 rounded-lg bg-gold/20 text-crimson-deep flex items-center justify-center"><i class="fa-solid fa-landmark-dome"></i></span>
+                                    <h3 data-i18n="about.v2Title" class="font-bold text-crimson-deep text-sm">الشأن المسيحي السوري</h3>
+                                </div>
+                                <p data-i18n="about.v2Desc" class="text-xs text-charcoal/70 leading-relaxed"></p>
+                            </div>
+
+                            <div class="gold-card rounded-2xl p-5">
+                                <div class="flex items-center gap-3 mb-2">
+                                    <span class="w-9 h-9 rounded-lg bg-gold/20 text-crimson-deep flex items-center justify-center"><i class="fa-solid fa-globe"></i></span>
+                                    <h3 data-i18n="about.v3Title" class="font-bold text-crimson-deep text-sm">المناصرة الدولية</h3>
+                                </div>
+                                <p data-i18n="about.v3Desc" class="text-xs text-charcoal/70 leading-relaxed"></p>
+                            </div>
+
+                            <div class="gold-card rounded-2xl p-5">
+                                <div class="flex items-center gap-3 mb-2">
+                                    <span class="w-9 h-9 rounded-lg bg-crimson/10 text-crimson flex items-center justify-center"><i class="fa-solid fa-pen-nib"></i></span>
+                                    <h3 data-i18n="about.v4Title" class="font-bold text-crimson-deep text-sm">التوثيق الإعلامي الحر</h3>
+                                </div>
+                                <p data-i18n="about.v4Desc" class="text-xs text-charcoal/70 leading-relaxed"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. CONTACT TAB (للتواصل) -->
+        <section id="tab-contact" class="tab-panel py-14 sm:py-20 bg-ivory-muted/60">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <span data-i18n="contact.kicker" class="text-crimson font-bold text-xs sm:text-sm tracking-widest uppercase">للتواصل</span>
+                    <h2 data-i18n="contact.title" class="editorial-heading text-3xl sm:text-5xl font-bold text-crimson-deep mt-2">تواصل مع منصة EDMA</h2>
+                    <div class="byzantine-divider">
+                        <i class="fa-solid fa-envelope text-gold-dark text-sm"></i>
+                    </div>
+                    <p data-i18n="contact.subtitle" class="text-sm sm:text-base text-charcoal/75 max-w-2xl mx-auto">
+                        للاستفسارات الصحفية، طلبات التعاون الحقوقي، أو إرسال الملاحظات حول المقالات المنشورة.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <!-- Official Email & Social Channels -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div class="bg-crimson-deep text-ivory rounded-2xl p-6 sm:p-7 border border-gold/45 shadow-xl">
+                            <h3 data-i18n="contact.emailHeading" class="editorial-heading text-2xl font-bold text-gold-pale mb-3">البريد الإلكتروني الرسمي</h3>
+                            <p data-i18n="contact.emailDesc" class="text-xs sm:text-sm text-ivory/80 leading-relaxed mb-5">يمكنكم مراسلتنا مباشرة عبر البريد الرسمي التالي:</p>
+                            <a href="mailto:edma.press.official@gmail.com" class="inline-flex items-center gap-3 px-4 py-3 rounded-xl bg-crimson-dark border border-gold/50 text-gold-light hover:bg-gold hover:text-crimson-dark transition-all font-semibold text-sm break-all" dir="ltr">
+                                <i class="fa-solid fa-envelope"></i>
+                                <span>edma.press.official@gmail.com</span>
+                            </a>
+                        </div>
+
+                        <!-- Social Media Buttons (Ready for user links) -->
+                        <div class="bg-white rounded-2xl p-6 sm:p-7 border border-gold/30 shadow-sm">
+                            <h3 data-i18n="contact.socialHeading" class="editorial-heading text-2xl font-bold text-crimson-deep mb-4">منصات التواصل الاجتماعي</h3>
+                            <div class="flex flex-col gap-3">
+                                <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-4 py-3 rounded-xl border border-gold/40 text-crimson-deep hover:bg-crimson hover:text-gold-pale transition-all font-semibold text-sm">
+                                    <span class="flex items-center gap-3"><i class="fa-brands fa-instagram text-lg text-gold-dark"></i> Instagram</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-70"></i>
+                                </a>
+                                <a href="https://facebook.com/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-4 py-3 rounded-xl border border-gold/40 text-crimson-deep hover:bg-crimson hover:text-gold-pale transition-all font-semibold text-sm">
+                                    <span class="flex items-center gap-3"><i class="fa-brands fa-facebook-f text-lg text-gold-dark"></i> Facebook</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-70"></i>
+                                </a>
+                                <a href="https://tiktok.com/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-4 py-3 rounded-xl border border-gold/40 text-crimson-deep hover:bg-crimson hover:text-gold-pale transition-all font-semibold text-sm">
+                                    <span class="flex items-center gap-3"><i class="fa-brands fa-tiktok text-lg text-gold-dark"></i> TikTok</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-70"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form -->
+                    <div class="lg:col-span-7">
+                        <form id="contactForm" class="bg-white rounded-2xl p-6 sm:p-8 border border-gold/35 shadow-sm space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="cName" data-i18n="form.name" class="block text-xs font-bold text-crimson-deep mb-2">الاسم الكامل *</label>
+                                    <input type="text" id="cName" data-i18n-ph="form.namePh" required placeholder="أدخل اسمك" class="w-full px-4 py-3 rounded-xl bg-ivory border border-gold/35 text-charcoal focus:outline-none focus:border-crimson text-sm">
+                                </div>
+                                <div>
+                                    <label for="cEmail" data-i18n="form.email" class="block text-xs font-bold text-crimson-deep mb-2">البريد الإلكتروني *</label>
+                                    <input type="email" id="cEmail" required placeholder="name@example.com" dir="ltr" class="w-full px-4 py-3 rounded-xl bg-ivory border border-gold/35 text-charcoal focus:outline-none focus:border-crimson text-sm">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="cSubject" data-i18n="form.subject" class="block text-xs font-bold text-crimson-deep mb-2">الموضوع *</label>
+                                <input type="text" id="cSubject" data-i18n-ph="form.subjectPh" required placeholder="عنوان الرسالة" class="w-full px-4 py-3 rounded-xl bg-ivory border border-gold/35 text-charcoal focus:outline-none focus:border-crimson text-sm">
+                            </div>
+
+                            <div>
+                                <label for="cMessage" data-i18n="form.message" class="block text-xs font-bold text-crimson-deep mb-2">الرسالة *</label>
+                                <textarea id="cMessage" rows="5" data-i18n-ph="form.messagePh" required placeholder="اكتب رسالتك هنا..." class="w-full px-4 py-3 rounded-xl bg-ivory border border-gold/35 text-charcoal focus:outline-none focus:border-crimson text-sm resize-none"></textarea>
+                            </div>
+
+                            <button type="submit" data-i18n="form.submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-crimson-deep via-crimson to-crimson-royal text-gold-pale font-bold text-sm sm:text-base hover:shadow-lg transition-all">
+                                إرسال الرسالة
+                            </button>
+
+                            <div id="contactFeedback" class="hidden p-4 rounded-xl bg-emerald-50 border border-emerald-400 text-emerald-900 text-sm text-center font-medium"></div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-crimson-deep text-ivory/90 border-t-4 border-gold">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-start">
+                <div>
+                    <div class="font-display font-bold text-lg text-gold-antique tracking-wider">© 2026 EDMA (إدما / Εντμα)</div>
+                    <p data-i18n="footer.tagline" class="text-xs text-ivory/65 mt-1">منصة مستقلة في الشأن المسيحي السوري والعالمي</p>
+                </div>
+
+                <div>
+                    <a href="mailto:edma.press.official@gmail.com" class="text-sm font-semibold text-gold-light hover:text-gold-pale transition-colors" dir="ltr">
+                        <i class="fa-solid fa-envelope mx-1.5"></i>edma.press.official@gmail.com
+                    </a>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-10 h-10 rounded-full bg-crimson-dark border border-gold/45 flex items-center justify-center text-gold-light hover:bg-gold hover:text-crimson-dark transition-all">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="https://facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-10 h-10 rounded-full bg-crimson-dark border border-gold/45 flex items-center justify-center text-gold-light hover:bg-gold hover:text-crimson-dark transition-all">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                    <a href="https://tiktok.com/" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="w-10 h-10 rounded-full bg-crimson-dark border border-gold/45 flex items-center justify-center text-gold-light hover:bg-gold hover:text-crimson-dark transition-all">
+                        <i class="fa-brands fa-tiktok"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== ARTICLE READER MODAL ==================== -->
+    <div id="readerModal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+        <div class="bg-ivory rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto border-2 border-gold shadow-2xl relative">
+            <div class="sticky top-0 z-10 flex items-center justify-between px-6 py-4 bg-crimson-deep text-gold-pale border-b border-gold/40">
+                <span class="font-display text-sm tracking-widest uppercase">EDMA • إدما • Εντμα</span>
+                <button type="button" onclick="closeReaderModal()" aria-label="Close" class="w-9 h-9 rounded-full bg-crimson-dark border border-gold/40 flex items-center justify-center hover:bg-gold hover:text-crimson-dark transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="readerContent" class="p-6 sm:p-10"></div>
+        </div>
+    </div>
+
+    <!-- ==================== ADD ARTICLE DRAFT MODAL ==================== -->
+    <div id="draftModal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+        <div class="bg-ivory rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto border-2 border-gold shadow-2xl">
+            <div class="flex items-center justify-between px-6 py-4 bg-crimson-deep text-gold-pale border-b border-gold/40">
+                <h3 data-i18n="draft.heading" class="editorial-heading text-2xl font-bold">+ إضافة مسودة مقال</h3>
+                <button type="button" onclick="closeDraftModal()" aria-label="Close" class="w-9 h-9 rounded-full bg-crimson-dark border border-gold/40 flex items-center justify-center hover:bg-gold hover:text-crimson-dark transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form id="draftForm" class="p-6 sm:p-8 space-y-4">
+                <div>
+                    <label data-i18n="draft.titleLabel" class="block text-xs font-bold text-crimson-deep mb-1.5">عنوان المقال *</label>
+                    <input type="text" id="dTitle" required class="w-full px-4 py-2.5 rounded-xl bg-white border border-gold/40 focus:border-crimson focus:outline-none text-sm">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label data-i18n="draft.catLabel" class="block text-xs font-bold text-crimson-deep mb-1.5">التصنيف</label>
+                        <select id="dCategory" class="w-full px-4 py-2.5 rounded-xl bg-white border border-gold/40 focus:border-crimson focus:outline-none text-sm">
+                            <option value="syria" data-i18n="filter.syria">سوريا</option>
+                            <option value="global" data-i18n="filter.global">عالمي</option>
+                            <option value="rights" data-i18n="filter.rights">حقوق الإنسان</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label data-i18n="draft.timeLabel" class="block text-xs font-bold text-crimson-deep mb-1.5">وقت القراءة</label>
+                        <input type="text" id="dReadTime" value="5 دقائق" class="w-full px-4 py-2.5 rounded-xl bg-white border border-gold/40 focus:border-crimson focus:outline-none text-sm">
+                    </div>
+                </div>
+                <div>
+                    <label data-i18n="draft.excerptLabel" class="block text-xs font-bold text-crimson-deep mb-1.5">مقتطف قصير *</label>
+                    <textarea id="dExcerpt" rows="2" required class="w-full px-4 py-2.5 rounded-xl bg-white border border-gold/40 focus:border-crimson focus:outline-none text-sm resize-none"></textarea>
+                </div>
+                <div>
+                    <label data-i18n="draft.bodyLabel" class="block text-xs font-bold text-crimson-deep mb-1.5">نص المقال الكامل *</label>
+                    <textarea id="dBody" rows="6" required class="w-full px-4 py-2.5 rounded-xl bg-white border border-gold/40 focus:border-crimson focus:outline-none text-sm resize-none"></textarea>
+                </div>
+                <p data-i18n="draft.note" class="text-xs text-charcoal/60">* تُحفظ المسودات محلياً داخل المتصفح (localStorage) للمعاينة الفورية.</p>
+                <button type="submit" data-i18n="draft.saveBtn" class="w-full py-3 rounded-xl bg-crimson text-gold-pale font-bold hover:bg-crimson-royal transition-colors">
+                    حفظ ومعاينة المسودة
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // Graceful Byzantine Imperial Seal SVG Fallback if logo.jpg is missing
+        const FALLBACK_SVG = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(
+            `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+                <circle cx="100" cy="100" r="96" fill="#4A080C" stroke="#D4AF37" stroke-width="5"/>
+                <circle cx="100" cy="100" r="84" fill="none" stroke="#C9A227" stroke-width="1.5" stroke-dasharray="4 4"/>
+                <path d="M100 32 L100 68 M84 46 L116 46" stroke="#D4AF37" stroke-width="4" stroke-linecap="round"/>
+                <path d="M62 118 C62 86, 86 78, 100 94 C114 78, 138 86, 138 118 C124 114, 110 122, 100 134 C90 122, 76 114, 62 118 Z" fill="#D4AF37" opacity="0.9"/>
+                <text x="100" y="156" font-family="serif" font-size="22" font-weight="bold" fill="#F4E7BC" text-anchor="middle">Εντμα</text>
+                <text x="100" y="176" font-family="serif" font-size="13" letter-spacing="4" fill="#D4AF37" text-anchor="middle">EDMA</text>
+            </svg>`
+        );
+
+        function handleLogoFallback(img) {
+            img.onerror = null;
+            img.src = FALLBACK_SVG;
+        }
+
+        // Multilingual Dictionary (AR / EN / EL)
+        const I18N = {
+            ar: {
+                dir: 'rtl',
+                pageTitle: 'EDMA | إدما | Εντμα — منصة حرة في الشأن المسيحي السوري والعالمي',
+                nav: { home: 'الرئيسية', articles: 'المقالات', news: 'الأخبار', about: 'معلومات عني', contact: 'للتواصل' },
+                hero: {
+                    badge: 'منصة حقوقية وفكرية مستقلة',
+                    title1: 'منبر حر للمقالات والتحليلات في',
+                    title2: 'الشأن المسيحي السوري والعالمي',
+                    desc: 'منصة نشر شخصية تقودها ناشطة حقوقية وسياسية مسيحية، مكرسة لتوثيق القضايا المصيرية، الدفاع عن الحريات الدينية، وتعزيز المواطنة المتساوية في سوريا والعالم.',
+                    ctaArticles: 'تصفح المقالات',
+                    ctaAbout: 'تعرف عليّ',
+                    featuredBadge: 'أحدث مقال مميز',
+                    readFull: 'اقرأ المقال كاملاً'
+                },
+                home: {
+                    card1Title: 'مقالات وتحليلات معمّقة',
+                    card1Desc: 'كتابات رأي وتقارير سياسية وحقوقية حول مستقبل الوجود المسيحي في سوريا والمشرق والعالم.',
+                    card1Link: 'انتقل إلى المقالات',
+                    card2Title: 'الأخبار والبيانات',
+                    card2Desc: 'متابعة زمنية لأبرز التطورات الميدانية، البيانات الحقوقية، والمبادرات الدولية ذات الصلة.',
+                    card2Link: 'استعرض الأخبار',
+                    card3Title: 'الدعوة الحقوقية والتواصل',
+                    card3Desc: 'انفتاح على التعاون الصحفي، المبادرات الإنسانية، والندوات الدولية للدفاع عن كرامة الإنسان.',
+                    card3Link: 'تواصل الآن'
+                },
+                articles: {
+                    kicker: 'المنبر الفكري',
+                    title: 'المقالات والتحليلات',
+                    subtitle: 'مقالات شخصية موثقة تتناول الشأن المسيحي السوري والعالمي من منظور حقوقي وسياسي مستقل.',
+                    addBtn: '+ إضافة مسودة مقال',
+                    readMore: 'اقرأ المزيد',
+                    empty: 'لا توجد مقالات ضمن هذا التصنيف حالياً.',
+                    byline: 'بقلم مؤسسة منصة EDMA (إدما / Εντμα)',
+                    close: 'إغلاق',
+                    draftBadge: 'مسودة محلية'
+                },
+                filter: { all: 'الكل', syria: 'سوريا', global: 'عالمي', rights: 'حقوق الإنسان', statement: 'بيانات' },
+                news: {
+                    kicker: 'المتابعة اليومية',
+                    title: 'الأخبار والتحديثات',
+                    subtitle: 'آخر الأخبار، البيانات الرسمية، والتقارير المتعلقة بالمجتمعات المسيحية في سوريا والعالم.'
+                },
+                about: {
+                    kicker: 'معلومات عني',
+                    title: 'صوت مستقل للدفاع عن الحقوق والهوية',
+                    badge: 'ناشطة حقوقية وسياسية مسيحية',
+                    p1: 'أرحب بكم في منصة <strong class="text-crimson">EDMA (إدما / Εντμα)</strong>، وهي منصتي الشخصية الحرة لنشر المقالات والتحليلات حول الشأن المسيحي السوري والعالمي.',
+                    p2: 'أنطلق في كتاباتي ونشاطي الحقوقي من إيمان راسخ بأن الوجود المسيحي في المشرق هو شراكة تاريخية ووطنية أصيلة، وأن الدفاع عن الحريات الدينية وحقوق الإنسان هو واجب أخلاقي وسياسي لحماية التعددية والكرامة الإنسانية.',
+                    v1Title: 'الحقوق والحريات الدينية',
+                    v1Desc: 'رصد وتوثيق القضايا الحقوقية والمطالبة بالمساواة الكاملة أمام القانون.',
+                    v2Title: 'الشأن المسيحي السوري',
+                    v2Desc: 'قراءات سياسية ومجتمعية حول دور المسيحيين في مستقبل سوريا.',
+                    v3Title: 'المناصرة الدولية',
+                    v3Desc: 'إيصال صوت المجتمعات المشرقية إلى المحافل والمنظمات الدولية.',
+                    v4Title: 'التوثيق الإعلامي الحر',
+                    v4Desc: 'كتابة مقالات مستقلة وموثقة تحمي الذاكرة والتراث المسيحي الحي.'
+                },
+                contact: {
+                    kicker: 'للتواصل',
+                    title: 'تواصل مع منصة EDMA',
+                    subtitle: 'للاستفسارات الصحفية، طلبات التعاون الحقوقي، أو إرسال الملاحظات حول المقالات المنشورة.',
+                    emailHeading: 'البريد الإلكتروني الرسمي',
+                    emailDesc: 'يمكنكم مراسلتنا مباشرة عبر البريد الرسمي التالي:',
+                    socialHeading: 'منصات التواصل الاجتماعي'
+                },
+                form: {
+                    name: 'الاسم الكامل *',
+                    namePh: 'أدخل اسمك',
+                    email: 'البريد الإلكتروني *',
+                    subject: 'الموضوع *',
+                    subjectPh: 'عنوان الرسالة',
+                    message: 'الرسالة *',
+                    messagePh: 'اكتب رسالتك هنا...',
+                    submit: 'إرسال الرسالة',
+                    success: 'شكراً لتواصلك! تم استلام رسالتك بنجاح وسنرد عليك في أقرب وقت.'
+                },
+                draft: {
+                    heading: '+ إضافة مسودة مقال',
+                    titleLabel: 'عنوان المقال *',
+                    catLabel: 'التصنيف',
+                    timeLabel: 'وقت القراءة',
+                    excerptLabel: 'مقتطف قصير *',
+                    bodyLabel: 'نص المقال الكامل *',
+                    note: '* تُحفظ المسودات محلياً داخل المتصفح (localStorage) للمعاينة الفورية.',
+                    saveBtn: 'حفظ ومعاينة المسودة'
+                },
+                footer: {
+                    tagline: 'منصة مستقلة في الشأن المسيحي السوري والعالمي'
+                }
+            },
+            en: {
+                dir: 'ltr',
+                pageTitle: 'EDMA | إدما | Εντμα — Independent Platform for Syrian & Global Christian Affairs',
+                nav: { home: 'Home', articles: 'Articles', news: 'News', about: 'About Me', contact: 'Contact' },
+                hero: {
+                    badge: 'Independent Rights & Editorial Platform',
+                    title1: 'A Free Voice for Essays & Analysis on',
+                    title2: 'Syrian & Global Christian Affairs',
+                    desc: 'A personal publishing platform led by a Christian human rights and political activist, dedicated to documenting pivotal issues, defending religious freedom, and promoting equal citizenship.',
+                    ctaArticles: 'Browse Articles',
+                    ctaAbout: 'About Me',
+                    featuredBadge: 'Featured Latest Article',
+                    readFull: 'Read Full Article'
+                },
+                home: {
+                    card1Title: 'In-Depth Articles & Essays',
+                    card1Desc: 'Opinion pieces, political analysis, and human rights reports on the future of Christians in Syria and globally.',
+                    card1Link: 'Go to Articles',
+                    card2Title: 'News & Statements',
+                    card2Desc: 'Chronological coverage of developments, human rights statements, and international initiatives.',
+                    card2Link: 'View News',
+                    card3Title: 'Advocacy & Contact',
+                    card3Desc: 'Open to press inquiries, humanitarian partnerships, and international forums defending human dignity.',
+                    card3Link: 'Contact Now'
+                },
+                articles: {
+                    kicker: 'Editorial Forum',
+                    title: 'Articles & Analysis',
+                    subtitle: 'Personal, documented articles addressing Syrian and global Christian affairs from an independent perspective.',
+                    addBtn: '+ Add Article Draft',
+                    readMore: 'Read More',
+                    empty: 'No articles found in this category yet.',
+                    byline: 'By the founder of EDMA (إدما / Εντμα)',
+                    close: 'Close',
+                    draftBadge: 'Local Draft'
+                },
+                filter: { all: 'All', syria: 'Syria', global: 'Global', rights: 'Human Rights', statement: 'Statements' },
+                news: {
+                    kicker: 'Daily Briefings',
+                    title: 'News & Updates',
+                    subtitle: 'Latest news, official statements, and reports concerning Christian communities in Syria and worldwide.'
+                },
+                about: {
+                    kicker: 'About Me',
+                    title: 'An Independent Voice for Rights & Identity',
+                    badge: 'Christian Human Rights & Political Activist',
+                    p1: 'Welcome to <strong class="text-crimson">EDMA (إدما / Εντμα)</strong>, my independent personal platform for publishing articles and analysis on Syrian and international Christian affairs.',
+                    p2: 'My writing and advocacy stem from the firm conviction that the Christian presence in the East is an authentic historical and civic partnership, and defending religious liberty and human dignity is a moral and political duty.',
+                    v1Title: 'Rights & Religious Freedom',
+                    v1Desc: 'Monitoring rights issues and advocating for full equality under the law.',
+                    v2Title: 'Syrian Christian Affairs',
+                    v2Desc: 'Political and social analysis on the role of Christians in Syria’s future.',
+                    v3Title: 'International Advocacy',
+                    v3Desc: 'Bringing the voice of Eastern communities to international forums.',
+                    v4Title: 'Independent Documentation',
+                    v4Desc: 'Documented essays safeguarding living Christian memory and heritage.'
+                },
+                contact: {
+                    kicker: 'Contact',
+                    title: 'Connect with EDMA',
+                    subtitle: 'For press inquiries, human rights collaboration, or feedback on published articles.',
+                    emailHeading: 'Official Email',
+                    emailDesc: 'You can reach us directly through our official email:',
+                    socialHeading: 'Social Media Channels'
+                },
+                form: {
+                    name: 'Full Name *',
+                    namePh: 'Enter your name',
+                    email: 'Email Address *',
+                    subject: 'Subject *',
+                    subjectPh: 'Message subject',
+                    message: 'Message *',
+                    messagePh: 'Write your message here...',
+                    submit: 'Send Message',
+                    success: 'Thank you for reaching out! Your message has been received and we will respond shortly.'
+                },
+                draft: {
+                    heading: '+ Add Article Draft',
+                    titleLabel: 'Article Title *',
+                    catLabel: 'Category',
+                    timeLabel: 'Read Time',
+                    excerptLabel: 'Short Excerpt *',
+                    bodyLabel: 'Full Article Body *',
+                    note: '* Drafts are saved locally in your browser (localStorage) for instant preview.',
+                    saveBtn: 'Save & Preview Draft'
+                },
+                footer: {
+                    tagline: 'Independent platform for Syrian and global Christian affairs'
+                }
+            },
+            el: {
+                dir: 'ltr',
+                pageTitle: 'EDMA | إدما | Εντμα — Ανεξάρτητη Πλατφόρμα για Συριακά & Παγκόσμια Χριστιανικά Θέματα',
+                nav: { home: 'Αρχική', articles: 'Άρθρα', news: 'Ειδήσεις', about: 'Σχετικά με εμένα', contact: 'Επικοινωνία' },
+                hero: {
+                    badge: 'Ανεξάρτητη Πλατφόρμα Δικαιωμάτων & Ιδεών',
+                    title1: 'Μια Ελεύθερη Φωνή για Άρθρα & Αναλύσεις στα',
+                    title2: 'Συριακά & Παγκόσμια Χριστιανικά Θέματα',
+                    desc: 'Μια προσωπική πλατφόρμα δημοσιεύσεων από μια Χριστιανή ακτιβίστρια ανθρωπίνων δικαιωμάτων και πολιτικής, αφιερωμένη στην τεκμηρίωση κρίσιμων ζητημάτων και την υπεράσπιση της θρησκευτικής ελευθερίας.',
+                    ctaArticles: 'Περιήγηση στα Άρθρα',
+                    ctaAbout: 'Σχετικά με εμένα',
+                    featuredBadge: 'Επιλεγμένο Τελευταίο Άρθρο',
+                    readFull: 'Διαβάστε το πλήρες άρθρο'
+                },
+                home: {
+                    card1Title: 'Εις Βάθος Άρθρα & Αναλύσεις',
+                    card1Desc: 'Κείμενα γνώμης, πολιτικές αναλύσεις και εκθέσεις δικαιωμάτων για το μέλλον των Χριστιανών στη Συρία και διεθνώς.',
+                    card1Link: 'Μετάβαση στα Άρθρα',
+                    card2Title: 'Ειδήσεις & Δηλώσεις',
+                    card2Desc: 'Χρονολογική παρακολούθηση εξελίξεων, δηλώσεων ανθρωπίνων δικαιωμάτων και διεθνών πρωτοβουλιών.',
+                    card2Link: 'Προβολή Ειδήσεων',
+                    card3Title: 'Συνηγορία & Επικοινωνία',
+                    card3Desc: 'Ανοιχτή σε δημοσιογραφικές συνεργασίες, ανθρωπιστικές πρωτοβουλίες και διεθνή φόρουμ.',
+                    card3Link: 'Επικοινωνία'
+                },
+                articles: {
+                    kicker: 'Βήμα Ιδεών',
+                    title: 'Άρθρα & Αναλύσεις',
+                    subtitle: 'Προσωπικά και τεκμηριωμένα άρθρα για τα συριακά και παγκόσμια χριστιανικά θέματα.',
+                    addBtn: '+ Προσθήκη Προσχεδίου',
+                    readMore: 'Διαβάστε περισσότερα',
+                    empty: 'Δεν υπάρχουν ακόμη άρθρα σε αυτή την κατηγορία.',
+                    byline: 'Από την ιδρύτρια της EDMA (إدما / Εντμα)',
+                    close: 'Κλείσιμο',
+                    draftBadge: 'Τοπικό Προσχέδιο'
+                },
+                filter: { all: 'Όλα', syria: 'Συρία', global: 'Παγκόσμια', rights: 'Ανθρώπινα Δικαιώματα', statement: 'Δηλώσεις' },
+                news: {
+                    kicker: 'Καθημερινή Ενημέρωση',
+                    title: 'Ειδήσεις & Ενημερώσεις',
+                    subtitle: 'Τελευταία νέα, επίσημες δηλώσεις και εκθέσεις για τις χριστιανικές κοινότητες.'
+                },
+                about: {
+                    kicker: 'Σχετικά με εμένα',
+                    title: 'Μια Ανεξάρτητη Φωνή για Δικαιώματα & Ταυτότητα',
+                    badge: 'Χριστιανή Ακτιβίστρια Ανθρωπίνων Δικαιωμάτων & Πολιτικής',
+                    p1: 'Καλώς ήρθατε στην <strong class="text-crimson">EDMA (إدما / Εντμα)</strong>, την ανεξάρτητη προσωπική μου πλατφόρμα για άρθρα και αναλύσεις σχετικά με τα συριακά και διεθνή χριστιανικά θέματα.',
+                    p2: 'Η γραφή και ο ακτιβισμός μου πηγάζουν από την πεποίθηση ότι η χριστιανική παρουσία στην Ανατολή αποτελεί αυθεντική ιστορική και πολιτική συμμετοχή.',
+                    v1Title: 'Δικαιώματα & Θρησκευτική Ελευθερία',
+                    v1Desc: 'Παρακολούθηση ζητημάτων δικαιωμάτων και υπεράσπιση της πλήρους ισότητας.',
+                    v2Title: 'Συριακά Χριστιανικά Θέματα',
+                    v2Desc: 'Πολιτικές και κοινωνικές αναλύσεις για τον ρόλο των Χριστιανών στο μέλλον της Συρίας.',
+                    v3Title: 'Διεθνής Συνηγορία',
+                    v3Desc: 'Μεταφορά της φωνής των κοινοτήτων της Ανατολής σε διεθνείς οργανισμούς.',
+                    v4Title: 'Ανεξάρτητη Τεκμηρίωση',
+                    v4Desc: 'Τεκμηριωμένα άρθρα που διαφυλάσσουν τη ζωντανή χριστιανική κληρονομιά.'
+                },
+                contact: {
+                    kicker: 'Επικοινωνία',
+                    title: 'Επικοινωνήστε με την EDMA',
+                    subtitle: 'Για δημοσιογραφικές ερωτήσεις, συνεργασίες ή σχόλια σχετικά με τα άρθρα.',
+                    emailHeading: 'Επίσημο Email',
+                    emailDesc: 'Μπορείτε να επικοινωνήσετε απευθείας στο επίσημο email:',
+                    socialHeading: 'Κοινωνικά Δίκτυα'
+                },
+                form: {
+                    name: 'Ονοματεπώνυμο *',
+                    namePh: 'Εισάγετε το όνομά σας',
+                    email: 'Διεύθυνση Email *',
+                    subject: 'Θέμα *',
+                    subjectPh: 'Θέμα μηνύματος',
+                    message: 'Μήνυμα *',
+                    messagePh: 'Γράψτε το μήνυμά σας εδώ...',
+                    submit: 'Αποστολή Μηνύματος',
+                    success: 'Ευχαριστούμε για την επικοινωνία! Το μήνυμά σας ελήφθη με επιτυχία.'
+                },
+                draft: {
+                    heading: '+ Προσθήκη Προσχεδίου Άρθρου',
+                    titleLabel: 'Τίτλος Άρθρου *',
+                    catLabel: 'Κατηγορία',
+                    timeLabel: 'Χρόνος Ανάγνωσης',
+                    excerptLabel: 'Σύντομη Περίληψη *',
+                    bodyLabel: 'Πλήρες Κείμενο *',
+                    note: '* Τα προσχέδια αποθηκεύονται τοπικά στον περιηγητή σας (localStorage).',
+                    saveBtn: 'Αποθήκευση & Προεπισκόπηση'
+                },
+                footer: {
+                    tagline: 'Ανεξάρτητη πλατφόρμα για συριακά και παγκόσμια χριστιανικά θέματα'
+                }
+            }
+        };
+
+        // Sample Multilingual Articles
+        const DEFAULT_ARTICLES = [
+            {
+                id: 'a1',
+                category: 'syria',
+                date: { ar: '22 ديسمبر 2026', en: 'Dec 22, 2026', el: '22 Δεκ 2026' },
+                readTime: { ar: '6 دقائق قراءة', en: '6 min read', el: '6 λεπτά' },
+                title: {
+                    ar: 'الهوية المسيحية في سوريا: بين تحديات البقاء ومسؤولية المواطنة الفاعلة',
+                    en: 'Christian Identity in Syria: Between Survival and Active Citizenship',
+                    el: 'Η Χριστιανική Ταυτότητα στη Συρία: Επιβίωση και Ενεργός Ιθαγένεια'
+                },
+                excerpt: {
+                    ar: 'قراءة حقوقية وسياسية حول أهمية انتقال الخطاب المسيحي من منطق القلق إلى منطق الشراكة الوطنية الكاملة.',
+                    en: 'A rights and political perspective on moving from minority anxiety to full civic partnership.',
+                    el: 'Μια πολιτική και δικαιωματική προσέγγιση για τη μετάβαση στην πλήρη πολιτική συμμετοχή.'
+                },
+                body: {
+                    ar: 'يمثل الوجود المسيحي في سوريا ركيزة تاريخية وثقافية أصيلة لا تنفصل عن نسيج المجتمع المشرقي.\nفي ظل التحولات الإقليمية والدولية المتسارعة، تبرز الحاجة إلى خطاب حقوقي واضح يضمن المساواة الكاملة أمام القانون ويحمي الحريات الدينية للجميع دون تمييز.\nإن المشاركة السياسية الواعية وتوثيق التحديات الراهنة يشكّلان الخطوة الأساسية لصون مستقبل الأجيال القادمة في وطنها.',
+                    en: 'The Christian presence in Syria represents an authentic historical and cultural pillar woven into the fabric of the Levant.\nAmid rapid regional and global shifts, there is an urgent need for a clear human rights framework guaranteeing full equality before the law and protecting religious freedoms for all.\nInformed civic participation and thorough documentation remain essential to safeguarding future generations.',
+                    el: 'Η χριστιανική παρουσία στη Συρία αποτελεί αυθεντικό ιστορικό και πολιτιστικό πυλώνα της Ανατολής.\nΜέσα σε ραγδαίες περιφερειακές αλλαγές, απαιτείται ένα σαφές πλαίσιο ανθρωπίνων δικαιωμάτων που να διασφαλίζει την ισότητα ενώπιον του νόμου.\nΗ ενεργός συμμετοχή και η τεκμηρίωση των προκλήσεων είναι καθοριστικές για το μέλλον.'
+                }
+            },
+            {
+                id: 'a2',
+                category: 'rights',
+                date: { ar: '16 ديسمبر 2026', en: 'Dec 16, 2026', el: '16 Δεκ 2026' },
+                readTime: { ar: '5 دقائق قراءة', en: '5 min read', el: '5 λεπτά' },
+                title: {
+                    ar: 'الحريات الدينية في المواثيق الدولية: أين يقف القانون من الواقع؟',
+                    en: 'Religious Freedom in International Charters: Law vs. Reality',
+                    el: 'Θρησκευτική Ελευθερία στα Διεθνή Σύμφωνα: Νόμος και Πραγματικότητα'
+                },
+                excerpt: {
+                    ar: 'مراجعة نقدية لآليات تطبيق المادة 18 من الإعلان العالمي لحقوق الإنسان في مناطق النزاعات.',
+                    en: 'A critical review of enforcing Article 18 of the Universal Declaration of Human Rights in conflict zones.',
+                    el: 'Κριτική εξέταση της εφαρμογής του Άρθρου 18 της Οικουμενικής Διακήρυξης Ανθρωπίνων Δικαιωμάτων.'
+                },
+                body: {
+                    ar: 'تكفل المواثيق الدولية حرية الفكر والوجدان والدين بوصفها حقاً أصيلاً لا يقبل التصرف.\nغير أن الفجوة بين النصوص القانونية والتطبيق الميداني تفرض على الناشطين الحقوقيين تكثيف جهود الرصد والتقارير الموثقة لإبقاء هذه القضايا حاضرة على طاولة القرار الدولي.',
+                    en: 'International charters guarantee freedom of thought, conscience, and religion as an inalienable right.\nYet the gap between legal texts and reality on the ground requires human rights advocates to intensify monitoring and documented reporting.',
+                    el: 'Τα διεθνή σύμφωνα κατοχυρώνουν την ελευθερία σκέψης, συνείδησης και θρησκείας.\nΩστόσο, το χάσμα μεταξύ νόμου και πράξης απαιτεί εντατική τεκμηρίωση και διεθνή ευαισθητοποίηση.'
+                }
+            },
+            {
+                id: 'a3',
+                category: 'global',
+                date: { ar: '10 ديسمبر 2026', en: 'Dec 10, 2026', el: '10 Δεκ 2026' },
+                readTime: { ar: '4 دقائق قراءة', en: '4 min read', el: '4 λεπτά' },
+                title: {
+                    ar: 'المسيحيون في المهجر ودورهم في حماية الذاكرة المشرقية',
+                    en: 'Christians in the Diaspora and Preserving Eastern Heritage',
+                    el: 'Οι Χριστιανοί της Διασποράς και η Διαφύλαξη της Ανατολικής Κληρονομιάς'
+                },
+                excerpt: {
+                    ar: 'كيف يمكن للجاليات المسيحية في أوروبا والعالم أن تتحول إلى جسر دعم إنساني وثقافي فاعل.',
+                    en: 'How Christian diaspora communities worldwide can become an effective bridge of cultural and humanitarian support.',
+                    el: 'Πώς οι κοινότητες της διασποράς μπορούν να γίνουν γέφυρα πολιτιστικής και ανθρωπιστικής στήριξης.'
+                },
+                body: {
+                    ar: 'لا يقتصر دور الاغتراب على الحفاظ على اللغة والتقاليد الكنسية، بل يمتد إلى بناء شبكات تضامن قانونية وإعلامية تعزز صمود المجتمعات الأصلية وتدافع عن حقوقها في المحافل الدولية.',
+                    en: 'The role of the diaspora extends beyond preserving language and church traditions to building legal and media solidarity networks that support indigenous communities globally.',
+                    el: 'Ο ρόλος της διασποράς εκτείνεται πέρα από τη διατήρηση της παράδοσης στη δημιουργία δικτύων αλληλεγγύης και υπεράσπισης δικαιωμάτων.'
+                }
+            }
+        ];
+
+        // Chronological News Feed Items
+        const NEWS_ITEMS = [
+            {
+                category: 'syria',
+                date: { ar: '21 ديسمبر 2026', en: 'Dec 21, 2026', el: '21 Δεκ 2026' },
+                title: {
+                    ar: 'مبادرة مجتمعية لتوثيق الكنائس والأديرة التاريخية في سوريا',
+                    en: 'Community Initiative Launched to Document Historic Churches and Monasteries in Syria',
+                    el: 'Πρωτοβουλία για την Τεκμηρίωση Ιστορικών Εκκλησιών και Μοναστηριών στη Συρία'
+                },
+                desc: {
+                    ar: 'تهدف المبادرة إلى أرشفة المواقع الأثرية المسيحية وإعداد ملفات علمية لتعزيز حمايتها ضمن التراث العالمي.',
+                    en: 'The initiative aims to archive Christian archaeological sites and prepare dossiers to reinforce their protection as world heritage.',
+                    el: 'Η πρωτοβουλία στοχεύει στην αρχειοθέτηση χριστιανικών μνημείων για την προστασία τους ως παγκόσμια κληρονομιά.'
+                }
+            },
+            {
+                category: 'statement',
+                date: { ar: '17 ديسمبر 2026', en: 'Dec 17, 2026', el: '17 Δεκ 2026' },
+                title: {
+                    ar: 'بيان حقوقي مشترك يشدد على الضمانات الدستورية للتعددية الدينية',
+                    en: 'Joint Human Rights Statement Emphasizes Constitutional Guarantees for Pluralism',
+                    el: 'Κοινή Δήλωση Ανθρωπίνων Δικαιωμάτων για Συνταγματικές Εγγυήσεις Πλουραλισμού'
+                },
+                desc: {
+                    ar: 'أكدت مجموعة من الناشطين الحقوقيين ضرورة صون حرية المعتقد وحماية المكونات الأصيلة كشرط أساسي للاستقرار.',
+                    en: 'A coalition of rights activists affirmed the necessity of safeguarding freedom of belief and indigenous communities for lasting stability.',
+                    el: 'Συνασπισμός ακτιβιστών τόνισε την ανάγκη διασφάλισης της θρησκευτικής ελευθερίας για τη σταθερότητα.'
+                }
+            },
+            {
+                category: 'global',
+                date: { ar: '12 ديسمبر 2026', en: 'Dec 12, 2026', el: '12 Δεκ 2026' },
+                title: {
+                    ar: 'ندوة دولية تناقش سبل دعم التعليم والرعاية الصحية للمجتمعات المتضررة',
+                    en: 'International Forum Discusses Support for Education and Healthcare in Affected Communities',
+                    el: 'Διεθνές Φόρουμ Συζητά την Υποστήριξη της Εκπαίδευσης και της Υγείας'
+                },
+                desc: {
+                    ar: 'استعرض المشاركون تقارير ميدانية وتوصيات عملية لتوسيع برامج الإغاثة والتضامن الدولي خلال العام المقبل.',
+                    en: 'Participants reviewed field reports and practical recommendations to expand relief and solidarity programs next year.',
+                    el: 'Οι συμμετέχοντες εξέτασαν εκθέσεις πεδίου και προτάσεις για την ενίσχυση των προγραμμάτων αλληλεγγύης.'
+                }
+            }
+        ];
+
+        // State
+        let currentLang = localStorage.getItem('edma_lang') || 'ar';
+        let activeTab = 'home';
+        let activeFilter = 'all';
+
+        function loadDrafts() {
+            try {
+                const raw = localStorage.getItem('edma_drafts_v1');
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveDrafts(list) {
+            try {
+                localStorage.setItem('edma_drafts_v1', JSON.stringify(list));
+            } catch (e) {}
+        }
+
+        function getAllArticles() {
+            return [...loadDrafts(), ...DEFAULT_ARTICLES];
+        }
+
+        function getNested(obj, path) {
+            return path.split('.').reduce((acc, part) => acc && acc[part], obj);
+        }
+
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+        }
+
+        // Tab Switching
+        function switchTab(tabId, closeMobile = false) {
+            activeTab = tabId;
+            document.querySelectorAll('.tab-panel').forEach(panel => {
+                panel.classList.toggle('active', panel.id === `tab-${tabId}`);
+            });
+
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                const isTarget = btn.dataset.tabBtn === tabId;
+                if (btn.dataset.tabBtn === 'contact') return;
+                btn.classList.toggle('text-gold-pale', isTarget);
+                btn.classList.toggle('border-b-2', isTarget);
+                btn.classList.toggle('border-gold-antique', isTarget);
+                btn.classList.toggle('text-ivory/85', !isTarget);
+            });
+
+            if (closeMobile) {
+                document.getElementById('mobileMenu').classList.add('hidden');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Language Switcher
+        function setLanguage(lang) {
+            if (!I18N[lang]) return;
+            currentLang = lang;
+            localStorage.setItem('edma_lang', lang);
+            const dict = I18N[lang];
+
+            document.documentElement.lang = lang;
+            document.documentElement.dir = dict.dir;
+            document.title = dict.pageTitle;
+
+            // Update switcher button styles
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                const active = btn.dataset.langBtn === lang;
+                btn.classList.toggle('bg-gold', active);
+                btn.classList.toggle('text-crimson-dark', active);
+                btn.classList.toggle('text-ivory/85', !active);
+            });
+
+            // Translate static data-i18n elements
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const val = getNested(dict, el.dataset.i18n);
+                if (val !== undefined) el.innerHTML = val;
+            });
+
+            // Translate placeholders
+            document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+                const val = getNested(dict, el.dataset.i18nPh);
+                if (val !== undefined) el.placeholder = val;
+            });
+
+            // Flip directional arrows
+            document.querySelectorAll('.dir-arrow').forEach(icon => {
+                icon.classList.toggle('fa-arrow-left', dict.dir === 'rtl');
+                icon.classList.toggle('fa-arrow-right', dict.dir === 'ltr');
+            });
+
+            renderFeatured();
+            renderArticles();
+            renderNews();
+        }
+
+        function renderFeatured() {
+            const latest = getAllArticles()[0];
+            if (!latest) return;
+            const title = typeof latest.title === 'string' ? latest.title : latest.title[currentLang];
+            const excerpt = typeof latest.excerpt === 'string' ? latest.excerpt : latest.excerpt[currentLang];
+            const date = typeof latest.date === 'string' ? latest.date : latest.date[currentLang];
+            const readTime = typeof latest.readTime === 'string' ? latest.readTime : latest.readTime[currentLang];
+
+            document.getElementById('featuredTitle').textContent = title;
+            document.getElementById('featuredExcerpt').textContent = excerpt;
+            document.getElementById('featuredDate').textContent = date;
+            document.getElementById('featuredReadTime').innerHTML = `<i class="fa-regular fa-clock mx-1 text-gold"></i> ${escapeHtml(readTime)}`;
+            document.getElementById('featuredReadBtn').onclick = () => openReaderModal(latest.id);
+        }
+
+        function renderArticles() {
+            const dict = I18N[currentLang];
+            const arrowClass = dict.dir === 'rtl' ? 'fa-arrow-left' : 'fa-arrow-right';
+            const grid = document.getElementById('articlesGrid');
+            const list = getAllArticles().filter(a => activeFilter === 'all' || a.category === activeFilter);
+
+            if (list.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 text-charcoal/60">${dict.articles.empty}</div>`;
+                return;
+            }
+
+            grid.innerHTML = list.map(a => {
+                const title = typeof a.title === 'string' ? a.title : a.title[currentLang];
+                const excerpt = typeof a.excerpt === 'string' ? a.excerpt : a.excerpt[currentLang];
+                const date = typeof a.date === 'string' ? a.date : a.date[currentLang];
+                const readTime = typeof a.readTime === 'string' ? a.readTime : a.readTime[currentLang];
+                const catLabel = dict.filter[a.category] || a.category;
+                const draftTag = a.isDraft
+                    ? `<span class="px-2 py-0.5 rounded bg-gold/25 text-crimson-deep text-[11px] font-bold">${dict.articles.draftBadge}</span>`
+                    : '';
+
+                return `
+                    <article class="gold-card rounded-2xl overflow-hidden flex flex-col justify-between">
+                        <div class="h-1.5 bg-gradient-to-r from-crimson-deep via-gold to-crimson"></div>
+                        <div class="p-6 flex-1 flex flex-col">
+                            <div class="flex flex-wrap items-center justify-between gap-2 text-xs mb-3">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="px-3 py-1 rounded-full bg-crimson/10 text-crimson font-bold">${escapeHtml(catLabel)}</span>
+                                    ${draftTag}
+                                </div>
+                                <span class="text-charcoal/55">${escapeHtml(date)}</span>
+                            </div>
+                            <h3 class="editorial-heading text-2xl font-bold text-crimson-deep leading-snug mb-3">${escapeHtml(title)}</h3>
+                            <p class="text-sm text-charcoal/75 leading-relaxed mb-6 flex-1">${escapeHtml(excerpt)}</p>
+                            <div class="flex items-center justify-between pt-4 border-t border-gold/20">
+                                <span class="text-xs text-charcoal/55"><i class="fa-regular fa-clock mx-1 text-gold-dark"></i>${escapeHtml(readTime)}</span>
+                                <button type="button" onclick="openReaderModal('${a.id}')" class="text-sm font-bold text-crimson hover:text-gold-dark transition-colors flex items-center gap-1.5">
+                                    <span>${dict.articles.readMore}</span>
+                                    <i class="fa-solid ${arrowClass} text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function renderNews() {
+            const dict = I18N[currentLang];
+            const feed = document.getElementById('newsFeed');
+            feed.innerHTML = NEWS_ITEMS.map(item => {
+                const badge = dict.filter[item.category] || item.category;
+                const badgeColor = item.category === 'statement'
+                    ? 'bg-gold/25 text-crimson-deep'
+                    : item.category === 'syria'
+                        ? 'bg-crimson text-gold-pale'
+                        : 'bg-crimson/10 text-crimson';
+                return `
+                    <article class="gold-card rounded-2xl p-6 sm:p-7 flex flex-col sm:flex-row sm:items-start gap-4">
+                        <div class="flex-shrink-0">
+                            <span class="inline-block px-3.5 py-1.5 rounded-full text-xs font-bold ${badgeColor}">${escapeHtml(badge)}</span>
+                        </div>
+                        <div class="flex-1">
+                            <div class="text-xs text-charcoal/55 mb-2"><i class="fa-regular fa-calendar mx-1 text-gold-dark"></i>${escapeHtml(item.date[currentLang])}</div>
+                            <h3 class="editorial-heading text-2xl font-bold text-crimson-deep leading-snug mb-2">${escapeHtml(item.title[currentLang])}</h3>
+                            <p class="text-sm text-charcoal/75 leading-relaxed">${escapeHtml(item.desc[currentLang])}</p>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // Article Reader Modal
+        function openReaderModal(id) {
+            const art = getAllArticles().find(a => a.id === id);
+            if (!art) return;
+            const dict = I18N[currentLang];
+            const title = typeof art.title === 'string' ? art.title : art.title[currentLang];
+            const body = typeof art.body === 'string' ? art.body : art.body[currentLang];
+            const date = typeof art.date === 'string' ? art.date : art.date[currentLang];
+            const readTime = typeof art.readTime === 'string' ? art.readTime : art.readTime[currentLang];
+            const catLabel = dict.filter[art.category] || art.category;
+
+            const paragraphs = body.split('\n').filter(p => p.trim()).map(p => `<p class="mb-5 leading-loose text-charcoal text-base sm:text-lg">${escapeHtml(p)}</p>`).join('');
+
+            document.getElementById('readerContent').innerHTML = `
+                <div class="flex flex-wrap items-center gap-3 text-xs mb-4">
+                    <span class="px-3 py-1 rounded-full bg-crimson text-gold-pale font-bold">${escapeHtml(catLabel)}</span>
+                    <span class="text-charcoal/60"><i class="fa-regular fa-calendar mx-1 text-gold-dark"></i>${escapeHtml(date)}</span>
+                    <span class="text-charcoal/60"><i class="fa-regular fa-clock mx-1 text-gold-dark"></i>${escapeHtml(readTime)}</span>
+                </div>
+                <h2 class="editorial-heading text-3xl sm:text-4xl font-bold text-crimson-deep leading-tight mb-5">${escapeHtml(title)}</h2>
+                <div class="h-px w-full bg-gradient-to-r from-gold via-gold/40 to-transparent mb-6"></div>
+                <div>${paragraphs}</div>
+                <div class="mt-8 pt-5 border-t border-gold/30 flex items-center justify-between text-xs text-charcoal/65">
+                    <span>${dict.articles.byline}</span>
+                    <button type="button" onclick="closeReaderModal()" class="px-4 py-2 rounded-lg bg-crimson/10 text-crimson font-bold hover:bg-crimson hover:text-gold-pale transition-colors">${dict.articles.close}</button>
+                </div>
+            `;
+            document.getElementById('readerModal').classList.add('modal-open');
+        }
+
+        function closeReaderModal() {
+            document.getElementById('readerModal').classList.remove('modal-open');
+        }
+
+        // Draft Modal
+        function openDraftModal() {
+            document.getElementById('draftModal').classList.add('modal-open');
+        }
+
+        function closeDraftModal() {
+            document.getElementById('draftModal').classList.remove('modal-open');
+        }
+
+        document.getElementById('draftForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const drafts = loadDrafts();
+            const localeMap = { ar: 'ar-SY', en: 'en-US', el: 'el-GR' };
+            const newDraft = {
+                id: 'draft-' + Date.now(),
+                isDraft: true,
+                category: document.getElementById('dCategory').value,
+                date: new Date().toLocaleDateString(localeMap[currentLang] || 'ar-SY', { day: 'numeric', month: 'long', year: 'numeric' }),
+                readTime: document.getElementById('dReadTime').value.trim() || '5 min',
+                title: document.getElementById('dTitle').value.trim(),
+                excerpt: document.getElementById('dExcerpt').value.trim(),
+                body: document.getElementById('dBody').value.trim()
+            };
+            drafts.unshift(newDraft);
+            saveDrafts(drafts);
+            this.reset();
+            closeDraftModal();
+            activeFilter = 'all';
+            renderFeatured();
+            renderArticles();
+            switchTab('articles');
+        });
+
+        // Category Filter Buttons
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('bg-crimson', 'text-gold-pale', 'border-crimson');
+                    b.classList.add('bg-white', 'text-charcoal/80', 'border-gold/35');
+                });
+                btn.classList.add('bg-crimson', 'text-gold-pale', 'border-crimson');
+                btn.classList.remove('bg-white', 'text-charcoal/80', 'border-gold/35');
+                activeFilter = btn.dataset.filter;
+                renderArticles();
+            });
+        });
+
+        // Contact Form Feedback
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const fb = document.getElementById('contactFeedback');
+            fb.textContent = I18N[currentLang].form.success;
+            fb.classList.remove('hidden');
+            this.reset();
+            setTimeout(() => fb.classList.add('hidden'), 6000);
+        });
+
+        // Mobile Menu Toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        });
+
+        // Close modals on backdrop click
+        document.getElementById('readerModal').addEventListener('click', e => {
+            if (e.target.id === 'readerModal') closeReaderModal();
+        });
+        document.getElementById('draftModal').addEventListener('click', e => {
+            if (e.target.id === 'draftModal') closeDraftModal();
+        });
+
+        // Initialize
+        setLanguage(currentLang);
+    </script>
+</body>
+</html>
