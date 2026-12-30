@@ -1,1 +1,653 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EDMA | ΕΔΜΑ</title>
+<meta name="description" content="EDMA – نشاطة حقوقية مسيحية مستقلة">
+<meta name="theme-color" content="#3b0912">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=EB+Garamond:wght@400;600;700&family=GFS+Didot&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --deep:#3b0912; --red:#63111f; --gold:#D4AF37; --cream:#F5E6C8;
+  --ink:#2a1a1c; --paper:#fbf6ea;
+  --head:'EB Garamond','Amiri',Georgia,serif;
+  --body:'Tajawal',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:130px}
+body{font-family:var(--body);background:var(--paper);color:var(--ink);line-height:1.75;overflow-x:hidden}
+[hidden]{display:none!important}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{width:min(1120px,100% - 32px);margin-inline:auto}
 
+#progress{position:fixed;top:0;left:0;height:3px;width:100%;background:linear-gradient(90deg,var(--gold),var(--cream));transform:scaleX(0);transform-origin:left;z-index:60}
+[dir=rtl] #progress{transform-origin:right}
+
+header{position:sticky;top:0;z-index:50;background:rgba(59,9,18,.96);color:var(--cream);border-bottom:1px solid rgba(212,175,55,.45);backdrop-filter:blur(8px)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{height:44px;width:44px;object-fit:cover;border-radius:50%;border:1px solid var(--gold)}
+.brand b{font:700 1.5rem 'GFS Didot',var(--head);color:var(--gold);letter-spacing:.08em}
+nav{display:flex;gap:22px}
+nav a{text-decoration:none;font-weight:500;padding-block:4px;border-bottom:2px solid transparent;transition:.25s}
+nav a:hover{color:var(--gold);border-color:var(--gold)}
+.langs{display:flex;gap:4px;direction:ltr}
+.langs button{background:none;border:1px solid rgba(212,175,55,.4);color:var(--cream);border-radius:6px;padding:2px 9px;font-size:.85rem;transition:.2s}
+.langs button[aria-pressed=true]{background:var(--gold);color:var(--deep);font-weight:700}
+@media(max-width:640px){nav{order:3;width:100%;justify-content:center}}
+
+#adminBar{background:var(--gold);color:var(--deep);font-weight:700;font-size:.9rem}
+#adminBar .wrap{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-block:5px}
+
+.hero{background:radial-gradient(circle at 50% 30%,var(--red),var(--deep) 72%);color:var(--cream);text-align:center;padding:90px 16px 100px;border-bottom:4px double var(--gold)}
+.hero h1{font:400 clamp(4.5rem,20vw,11rem)/1.15 'GFS Didot',var(--head);letter-spacing:.06em;direction:ltr;
+  background:linear-gradient(105deg,#9c7a1f 0%,#D4AF37 30%,#fff6d8 48%,#D4AF37 66%,#9c7a1f 100%);
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:shimmer 6s linear infinite,float 5s ease-in-out infinite}
+@keyframes shimmer{from{background-position:220% 0}to{background-position:-220% 0}}
+@keyframes float{50%{transform:translateY(-9px)}}
+.tagline{font:700 clamp(1.3rem,4.5vw,2rem) var(--head);margin-top:6px}
+.lead{max-width:620px;margin:16px auto 28px;opacity:.9}
+
+.btn{display:inline-block;border:1px solid var(--gold);background:var(--gold);color:var(--deep);border-radius:8px;padding:8px 20px;font-weight:700;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(212,175,55,.35)}
+.btn.ghost{background:transparent;color:inherit}
+.btn:disabled{opacity:.6;cursor:wait}
+
+section{padding:70px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:26px}
+h2{font:700 2rem var(--head);color:var(--red)}
+h2::after{content:"";display:block;width:56px;height:3px;background:var(--gold);margin-top:4px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.filters button{background:transparent;border:1px solid var(--red);color:var(--red);border-radius:30px;padding:4px 20px;transition:.25s}
+.filters button[aria-pressed=true],.filters button:hover{background:var(--red);color:var(--cream)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:22px}
+.card{background:#fffdf7;border:1px solid #e6d5ab;border-top:4px solid var(--gold);border-radius:12px;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s,opacity .6s}
+.card:hover{transform:translateY(-6px);box-shadow:0 16px 36px rgba(59,9,18,.16)}
+.card .open{all:unset;cursor:pointer;padding:22px;flex:1;display:block}
+.card .open:focus-visible{outline:3px solid var(--gold);outline-offset:-3px;border-radius:8px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.8rem;color:#8a6a1a;margin-bottom:10px}
+.badge{background:var(--red);color:var(--cream);border-radius:20px;padding:0 12px}
+.card h3{font:700 1.35rem/1.5 var(--head);color:var(--deep);margin-bottom:8px}
+.card p{color:#5c4a4c;font-size:.95rem}
+.more{display:inline-block;margin-top:14px;color:var(--red);font-weight:700}
+.tools{display:flex;gap:8px;padding:0 22px 18px}
+.tools button{border:1px solid var(--red);background:none;color:var(--red);border-radius:6px;padding:2px 16px}
+.tools .del{border-color:#a01818;color:#a01818}
+.empty{grid-column:1/-1;text-align:center;padding:30px;color:#7a6668}
+#news{background:var(--cream)}
+
+#contact{background:var(--deep);color:var(--cream);text-align:center}
+#contact h2{color:var(--gold)}
+#contact h2::after{margin-inline:auto}
+.contact-head{margin-bottom:24px}
+.mail{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px;border:1px solid rgba(212,175,55,.5);border-radius:14px;padding:16px 22px;margin-top:18px}
+.mail a{direction:ltr;word-break:break-all;text-decoration:none;font-size:1.05rem}
+.social{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:28px}
+.social a{display:flex;align-items:center;gap:8px;border:1px solid var(--gold);border-radius:30px;padding:8px 22px;text-decoration:none;transition:.25s}
+.social a:hover{background:var(--gold);color:var(--deep);transform:translateY(-3px)}
+.social svg{width:20px;height:20px;fill:currentColor}
+
+footer{background:#2a050c;color:var(--cream);text-align:center;padding:26px 16px 80px;font-size:.9rem;border-top:1px solid rgba(212,175,55,.4)}
+footer button{background:none;border:0;color:#b59b6a;text-decoration:underline;margin-top:10px}
+
+#toTop{position:fixed;bottom:18px;inset-inline-end:18px;width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);background:var(--red);color:var(--gold);font-size:1.3rem;z-index:40;opacity:0;visibility:hidden;transition:.3s}
+#toTop.show{opacity:1;visibility:visible}
+#toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:var(--deep);color:var(--cream);border:1px solid var(--gold);border-radius:10px;padding:10px 20px;opacity:0;pointer-events:none;transition:.3s;z-index:70;width:max-content;max-width:90%;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+dialog{border:1px solid var(--gold);border-radius:16px;background:var(--paper);color:var(--ink);width:min(720px,100% - 24px);max-height:88vh;max-height:88dvh;margin:auto;padding:0;overflow:auto}
+dialog.small{width:min(420px,100% - 24px)}
+dialog::backdrop{background:rgba(25,3,8,.75);backdrop-filter:blur(3px)}
+dialog[open]{animation:pop .3s ease}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.97)}}
+.d-in{padding:26px clamp(18px,5vw,40px) 34px}
+.x{float:inline-end;background:var(--red);color:var(--cream);border:0;width:36px;height:36px;border-radius:50%;font-size:1.4rem;line-height:1}
+dialog h3{font:700 1.6rem/1.5 var(--head);color:var(--red);margin-bottom:14px}
+#rBody{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:14px;font-size:1.05rem}
+form label{display:block;font-weight:700;font-size:.9rem;margin-top:12px}
+form input,form select,form textarea{width:100%;padding:8px 12px;border:1px solid #cdb878;border-radius:8px;background:#fff;color:var(--ink)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:0 12px}
+form .btn{width:100%;margin-top:18px;background:var(--red);color:var(--cream)}
+.err{color:#a01818;font-size:.9rem;margin-top:10px;min-height:1.2em}
+
+.js .reveal{opacity:0;transform:translateY(28px)}
+.js .reveal.in{opacity:1;transform:none;transition:opacity .7s,transform .7s}
+.js .card.reveal.in:hover{transform:translateY(-6px)}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+
+<header>
+  <div id="adminBar" hidden>
+    <div class="wrap">
+      <span data-i18n="adminMode"></span>
+      <button class="btn ghost" id="logoutBtn" data-i18n="logout"></button>
+    </div>
+  </div>
+  <div class="wrap bar">
+    <a class="brand" href="#top">
+      <img src="logo.jpg" alt="EDMA" onerror="this.style.display='none';">
+      <b>ΕΔΜΑ</b>
+    </a>
+    <nav>
+      <a href="#articles" data-i18n="navArticles"></a>
+      <a href="#news" data-i18n="navNews"></a>
+      <a href="#contact" data-i18n="navContact"></a>
+    </nav>
+    <div class="langs" role="group" aria-label="Language">
+      <button data-lang="ar">ع</button>
+      <button data-lang="en">EN</button>
+      <button data-lang="el">ΕΛ</button>
+      <button data-lang="de">DE</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <h1>ΕΔΜΑ</h1>
+    <p class="tagline" data-i18n="tagline"></p>
+    <p class="lead" data-i18n="lead"></p>
+    <a class="btn" href="#articles" data-i18n="cta"></a>
+  </div>
+
+  <section id="articles">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2 data-i18n="navArticles"></h2>
+        <button class="btn" data-add="article" data-i18n="addArticle" hidden></button>
+      </div>
+      <div class="filters reveal">
+        <button data-filter="all" data-i18n="all" aria-pressed="true"></button>
+        <button data-filter="analysis" data-i18n="analysis" aria-pressed="false"></button>
+        <button data-filter="dossier" data-i18n="dossier" aria-pressed="false"></button>
+        <button data-filter="opinion" data-i18n="opinion" aria-pressed="false"></button>
+      </div>
+      <div class="grid" id="articlesGrid"></div>
+    </div>
+  </section>
+
+  <section id="news">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2 data-i18n="navNews"></h2>
+        <button class="btn" data-add="news" data-i18n="addNews" hidden></button>
+      </div>
+      <div class="grid" id="newsGrid"></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap reveal">
+      <div class="contact-head">
+        <h2 data-i18n="navContact"></h2>
+        <p data-i18n="contactText"></p>
+        <div class="mail">
+          <a href="mailto:edma.press.official@gmail.com">edma.press.official@gmail.com</a>
+          <button class="btn" id="copyBtn" data-i18n="copy"></button>
+        </div>
+      </div>
+      <div class="social">
+        <a data-social="instagram" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.3-3.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg>Instagram</a>
+        <a data-social="facebook" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 9V7c0-.8.2-1.2 1.4-1.2H17V2.2C16.3 2.1 15.4 2 14.5 2 11.8 2 10 3.7 10 6.7V9H7v4h3v9h4v-9h3l.5-4H14z"/></svg>Facebook</a>
+        <a data-social="tiktok" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2h3.2c.3 2.5 1.9 4.2 4.3 4.4v3.3a8 8 0 0 1-4.3-1.3v6.800A6.500 6.500 0 1 1 9.700 8.700c.4 0 .700 0 1 .1v3.400a3.200 3.200 0 1 0 2.300 3V2z"/></svg>TikTok</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>© <span id="year"></span> EDMA — <span data-i18n="rights"></span></p>
+  <button id="adminLink">دخول الإدارة / Admin</button>
+</footer>
+
+<button id="toTop" aria-label="Top">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<dialog id="reader" aria-labelledby="rTitle">
+  <div class="d-in">
+    <button class="x" data-close aria-label="Close">×</button>
+    <div class="meta" id="rMeta"></div>
+    <div id="rContent">
+      <h3 id="rTitle"></h3>
+      <div id="rBody"></div>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="loginDlg" class="small">
+  <div class="d-in">
+    <button class="x" data-close aria-label="Close">×</button>
+    <h3 data-i18n="loginTitle"></h3>
+    <form id="loginForm">
+      <label><span data-i18n="email"></span><input type="email" name="email" dir="ltr" autocomplete="username" required></label>
+      <label><span data-i18n="password"></span><input type="password" name="password" dir="ltr" autocomplete="current-password" required></label>
+      <p class="err" role="alert"></p>
+      <button class="btn" type="submit" data-i18n="login"></button>
+    </form>
+  </div>
+</dialog>
+
+<dialog id="editor">
+  <div class="d-in">
+    <button class="x" data-close aria-label="Close">×</button>
+    <h3 id="editorTitle"></h3>
+    <form id="postForm">
+      <div class="row">
+        <label><span data-i18n="type"></span>
+          <select name="type">
+            <option value="article" data-i18n="article"></option>
+            <option value="news" data-i18n="newsItem"></option>
+          </select>
+        </label>
+        <label><span data-i18n="category"></span><select name="category"></select></label>
+        <label><span data-i18n="language"></span>
+          <select name="lang">
+            <option value="ar">العربية</option>
+            <option value="en">EN</option>
+            <option value="el">Ελληνικά</option>
+            <option value="de">DE</option>
+          </select>
+        </label>
+      </div>
+      <label><span data-i18n="title"></span><input name="title" maxlength="200" required></label>
+      <label><span data-i18n="summary"></span><textarea name="summary" rows="2" maxlength="500" required></textarea></label>
+      <label><span data-i18n="body"></span><textarea name="body" rows="9" maxlength="50000" required></textarea></label>
+      <p class="err" role="alert"></p>
+      <button class="btn" type="submit"></button>
+    </form>
+  </div>
+</dialog>
+
+<script type="module">
+/* ========= 1. الإعدادات ========= */
+const firebaseConfig = {
+  apiKey: "AIzaSyBIlEi4Xe66SFjWEDk-qwlQkK1sxamIeZA",
+  authDomain: "edma2027-official.firebaseapp.com",
+  projectId: "edma2027-official",
+  storageBucket: "edma2027-official.firebasestorage.app",
+  messagingSenderId: "132257492238",
+  appId: "1:132257492238:web:7e56b645fdd4bfbe673b5f"
+};
+const SOCIAL_LINKS = { instagram: "", facebook: "", tiktok: "" };
+const ADMIN_EMAIL = "edma.press.official@gmail.com";
+const SDK = "https://www.gstatic.com/firebasejs/10.14.1/";
+const TARGET_LANGS = ["en", "el", "de"];
+
+/* ========= 2. الترجمة ========= */
+const I18N = {
+ar:{navArticles:"المقالات",navNews:"الأخبار",navContact:"التواصل",tagline:"نشاطة حقوقية مسيحية مستقلة",lead:"منصة مستقلة تعنى بالدفاع عن الكرامة الإنسانية وحرية المعتقد، عبر التحليل والتوثيق والمتابعة.",cta:"اقرأ المقالات",all:"الكل",analysis:"تحليل",dossier:"ملف",opinion:"رأي",statement:"بيان",followup:"متابعة",readMore:"قراءة المزيد ←",empty:"لا توجد منشورات في هذا القسم بعد.",loading:"جارٍ التحميل…",sample:"نص تعريفي",contactText:"للمراسلة وإرسال المعلومات والاستفسارات:",copy:"نسخ البريد",copied:"تم نسخ البريد الإلكتروني",copyFail:"تعذّر النسخ، يرجى تحديد البريد ونسخه يدويًا",soon:"الرابط سيتوفر قريبًا",rights:"جميع الحقوق محفوظة",adminMode:"وضع الإدارة: تم تسجيل الدخول",logout:"تسجيل الخروج",addArticle:"+ إضافة مقال جديد",addNews:"+ إضافة خبر جديد",edit:"تعديل",del:"حذف",confirmDel:"هل تريد حذف هذا المنشور نهائيًا؟",deleted:"تم الحذف",loginTitle:"دخول الإدارة",email:"البريد الإلكتروني",password:"كلمة المرور",login:"تسجيل الدخول",loginOk:"تم تسجيل الدخول",loginFail:"تعذّر تسجيل الدخول. تحقق من البريد وكلمة المرور.",notAdmin:"هذا الحساب غير مخوّل بالإدارة.",verify:"أرسلنا رابط تأكيد إلى بريدك. افتحه ثم سجّل الدخول من جديد.",noConfig:"لم تُضف إعدادات Firebase بعد.",newPost:"منشور جديد",editPost:"تعديل المنشور",type:"النوع",article:"مقال",newsItem:"خبر",category:"التصنيف",language:"اللغة الأساسية",title:"العنوان",summary:"الملخص القصير",body:"النص الكامل",publish:"نشر الآن",save:"حفظ التعديلات",translating:"جارٍ الترجمة التلقائية والحفظ…",published:"تم النشر مع الترجمات",saved:"تم حفظ التعديلات والترجمات",error:"حدث خطأ. حاول مرة أخرى.",loadFail:"تعذّر تحميل المنشورات"},
+en:{navArticles:"Articles",navNews:"News",navContact:"Contact",tagline:"Independent Christian Human Rights Activism",lead:"An independent platform defending human dignity and freedom of belief through analysis, documentation and follow-up.",cta:"Read the articles",all:"All",analysis:"Analysis",dossier:"Dossier",opinion:"Opinion",statement:"Statement",followup:"Follow-up",readMore:"Read more →",empty:"Nothing published here yet.",loading:"Loading…",sample:"Introductory text",contactText:"For correspondence, information and enquiries:",copy:"Copy email",copied:"Email address copied",copyFail:"Could not copy. Please select the address and copy it.",soon:"Link coming soon",rights:"All rights reserved",adminMode:"Admin mode: signed in",logout:"Sign out",addArticle:"+ New article",addNews:"+ New news item",edit:"Edit",del:"Delete",confirmDel:"Delete this post permanently?",deleted:"Deleted",loginTitle:"Admin sign-in",email:"Email",password:"Password",login:"Sign in",loginOk:"Signed in",loginFail:"Sign-in failed. Check your email and password.",notAdmin:"This account is not authorised.",verify:"We sent a verification link to your email. Open it, then sign in again.",noConfig:"Firebase has not been configured yet.",newPost:"New post",editPost:"Edit post",type:"Type",article:"Article",newsItem:"News",category:"Category",language:"Primary language",title:"Title",summary:"Short summary",body:"Full text",publish:"Publish now",save:"Save changes",translating:"Auto-translating and saving…",published:"Published with translations",saved:"Changes and translations saved",error:"Something went wrong. Please try again.",loadFail:"Could not load posts"},
+el:{navArticles:"Άρθρα",navNews:"Νέα",navContact:"Επικοινωνία",tagline:"Ανεξάρτητος χριστιανικός ακτιβισμός για τα ανθρώπινα δικαιώματα",lead:"Ανεξάρτητη πλατφόρμα για την υπεράσπιση της ανθρώπινης αξιοπρέπειας και της ελευθερίας της πίστης, με ανάλυση, τεκμηρίωση και παρακολούθηση.",cta:"Διαβάστε τα άρθρα",all:"Όλα",analysis:"Ανάλυση",dossier:"Φάκελος",opinion:"Άποψη",statement:"Ανακοίνωση",followup:"Παρακολούθηση",readMore:"Περισσότερα →",empty:"Δεν υπάρχουν ακόμη δημοσιεύσεις.",loading:"Φόρτωση…",sample:"Εισαγωγικό κείμενο",contactText:"Για αλληλογραφία, πληροφορίες και ερωτήσεις:",copy:"Αντιγραφή email",copied:"Το email αντιγράφηκε",copyFail:"Η αντιγραφή απέτυχε. Αντιγράψτε τη διεύθυνση χειροκίνητα.",soon:"Ο σύνδεσμος έρχεται σύντομα",rights:"Με την επιφύλαξη παντός δικαιώματος",adminMode:"Λειτουργία διαχειριστή: συνδεδεμένος",logout:"Αποσύνδεση",addArticle:"+ Νέο άρθρο",addNews:"+ Νέα είδηση",edit:"Επεξεργασία",del:"Διαγραφή",confirmDel:"Να διαγραφεί οριστικά η δημοσίευση;",deleted:"Διαγράφηκε",loginTitle:"Σύνδεση διαχειριστή",email:"Email",password:"Κωδικός",login:"Σύνδεση",loginOk:"Συνδεθήκατε",loginFail:"Η σύνδεση απέτυχε. Ελέγξτε email και κωδικό.",notAdmin:"Ο λογαριασμός δεν είναι εξουσιοδοτημένος.",verify:"Στείλαμε σύνδεσμο επαλήθευσης στο email σας. Ανοίξτε τον και συνδεθείτε ξανά.",noConfig:"Το Firebase δεν έχει ρυθμιστεί ακόμη.",newPost:"Νέα δημοσίευση",editPost:"Επεξεργασία δημοσίευσης",type:"Τύπος",article:"Άρθρο",newsItem:"Είδηση",category:"Κατηγορία",language:"Κύρια γλώσσα",title:"Τίτλος",summary:"Σύντομη περίληψη",body:"Πλήρες κείμενο",publish:"Δημοσίευση",save:"Αποθήκευση",translating:"Αυτόματη μετάφραση και αποθήκευση…",published:"Δημοσιεύτηκε με μεταφράσεις",saved:"Οι αλλαγές αποθηκεύτηκαν",error:"Παρουσιάστηκε σφάλμα. Δοκιμάστε ξανά.",loadFail:"Αδυναμία φόρτωσης δημοσιεύσεων"},
+de:{navArticles:"Artikel",navNews:"Nachrichten",navContact:"Kontakt",tagline:"Unabhängiger christlicher Menschenrechtsaktivismus",lead:"Eine unabhängige Plattform, die durch Analyse, Dokumentation und Begleitung für Menschenwürde und Glaubensfreiheit eintritt.",cta:"Artikel lesen",all:"Alle",analysis:"Analyse",dossier:"Dossier",opinion:"Meinung",statement:"Erklärung",followup:"Update",readMore:"Weiterlesen →",empty:"Hier wurde noch nichts veröffentlicht.",loading:"Wird geladen…",sample:"Einführungstext",contactText:"Für Zuschriften, Hinweise und Anfragen:",copy:"E-Mail kopieren",copied:"E-Mail-Adresse kopiert",copyFail:"Kopieren fehlgeschlagen. Bitte manuell kopieren.",soon:"Link folgt in Kürze",rights:"Alle Rechte vorbehalten",adminMode:"Admin-Modus: angemeldet",logout:"Abmelden",addArticle:"+ Neuer Artikel",addNews:"+ Neue Nachricht",edit:"Bearbeiten",del:"Löschen",confirmDel:"Diesen Beitrag endgültig löschen?",deleted:"Gelöscht",loginTitle:"Admin-Anmeldung",email:"E-Mail",password:"Passwort",login:"Anmelden",loginOk:"Angemeldet",loginFail:"Anmeldung fehlgeschlagen. Bitte E-Mail und Passwort prüfen.",notAdmin:"Dieses Konto ist nicht berechtigt.",verify:"Wir haben Ihnen einen Bestätigungslink gesendet. Öffnen Sie ihn und melden Sie sich erneut an.",noConfig:"Firebase ist noch nicht konfiguriert.",newPost:"Neuer Beitrag",editPost:"Beitrag bearbeiten",type:"Art",article:"Artikel",newsItem:"Nachricht",category:"Kategorie",language:"Hauptsprache",title:"Titel",summary:"Kurzfassung",body:"Volltext",publish:"Jetzt veröffentlichen",save:"Änderungen speichern",translating:"Automatische Übersetzung läuft…",published:"Mit Übersetzungen veröffentlicht",saved:"Änderungen gespeichert",error:"Etwas ist schiefgelaufen. Bitte erneut versuchen.",loadFail:"Beiträge konnten nicht geladen werden"}
+};
+
+/* ========= 3. دالة الترجمة التلقائية ========= */
+async function translateChunk(text, from, to) {
+  if (!text.trim() || from === to) return text;
+  const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${from}|${to}`;
+  const res = await fetch(url);
+  if (!res.ok) throw new Error("Translation API error");
+  const json = await res.json();
+  return json?.responseData?.translatedText || text;
+}
+
+async function translateText(fullText, from, to) {
+  if (!fullText.trim() || from === to) return fullText;
+  const paragraphs = fullText.split(/\n+/);
+  const out = [];
+  for (const p of paragraphs) {
+    if (!p.trim()) { out.push(""); continue; }
+    if (p.length <= 450) {
+      out.push(await translateChunk(p, from, to));
+    } else {
+      const parts = p.match(/.{1,450}(\s|$)/g) || [p];
+      const translatedParts = [];
+      for (const part of parts) translatedParts.push(await translateChunk(part, from, to));
+      out.push(translatedParts.join(" "));
+    }
+  }
+  return out.join("\n\n");
+}
+
+async function buildTranslations(data) {
+  const from = data.lang || "ar";
+  const translations = {};
+  for (const target of TARGET_LANGS) {
+    if (target === from) continue;
+    try {
+      const [title, summary, body] = await Promise.all([
+        translateText(data.title, from, target),
+        translateText(data.summary, from, target),
+        translateText(data.body, from, target)
+      ]);
+      translations[target] = { title, summary, body };
+    } catch (e) {
+      console.warn(`فشلت الترجمة إلى ${target}:`, e);
+    }
+  }
+  return translations;
+}
+
+/* ========= 4. المحتوى الثابت ========= */
+const DEFAULTS = [];
+
+/* ========= 5. الحالة والأدوات ========= */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const CATS = {article:["analysis","dossier","opinion"], news:["statement","followup"]};
+const state = {lang:"ar", filter:"all", admin:false, posts:[], loading:false, editing:null, reading:null};
+let fb = null;
+
+try { const s = localStorage.getItem("edma-lang"); if (I18N[s]) state.lang = s; } catch {}
+const t = k => I18N[state.lang][k] ?? k;
+const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+const dirOf = l => l === "ar" ? "rtl" : "ltr";
+
+let toastTimer;
+function toast(key){
+  const box = $("#toast");
+  box.textContent = t(key);
+  box.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => box.classList.remove("show"), 3000);
+}
+
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const observer = (!reduced && "IntersectionObserver" in window)
+  ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("in"); observer.unobserve(e.target); } }), {threshold:.08})
+  : null;
+if (observer) document.documentElement.classList.add("js");
+const reveal = n => observer && observer.observe(n);
+
+/* ========= 6. العرض ========= */
+function view(p){
+  if (p.isDefault){
+    const [title,summary,body] = p.t[state.lang];
+    return {...p, lang:state.lang, title, summary, body};
+  }
+  if (state.lang !== p.lang && p.translations?.[state.lang]) {
+    const tr = p.translations[state.lang];
+    return {
+      ...p,
+      lang: state.lang,
+      title: tr.title || p.title,
+      summary: tr.summary || p.summary,
+      body: tr.body || p.body
+    };
+  }
+  return p;
+}
+
+function metaNodes(p){
+  const nodes = [el("span","badge",t(p.category))];
+  if (p.isDefault) nodes.push(el("span","",t("sample")));
+  else {
+    if (p.date) nodes.push(el("span","",p.date.toLocaleDateString(state.lang === "ar" ? "ar-EG" : state.lang, {year:"numeric",month:"long",day:"numeric"})));
+    if (p.lang !== state.lang) nodes.push(el("span","",String(p.lang).toUpperCase()));
+  }
+  return nodes;
+}
+
+function card(raw){
+  const p = view(raw);
+  const c = el("article","card reveal");
+  const open = el("button","open"); open.type = "button";
+  const meta = el("div","meta"); meta.append(...metaNodes(p));
+  const content = el("div"); content.lang = p.lang; content.dir = dirOf(p.lang);
+  content.append(el("h3","",p.title), el("p","",p.summary));
+  open.append(meta, content, el("span","more",t("readMore")));
+  open.onclick = () => openReader(raw);
+  c.append(open);
+  if (state.admin && !raw.isDefault){
+    const tools = el("div","tools");
+    const edit = el("button","",t("edit")); edit.onclick = () => openEditor(raw.type, raw);
+    const del = el("button","del",t("del")); del.onclick = () => removePost(raw);
+    tools.append(edit, del); c.append(tools);
+  }
+  reveal(c);
+  return c;
+}
+
+function renderGrid(type){
+  const grid = $(type === "article" ? "#articlesGrid" : "#newsGrid");
+  if (state.loading){ grid.replaceChildren(el("p","empty",t("loading"))); return; }
+  let list = state.posts.filter(p => p.type === type);
+  if (!list.length) list = DEFAULTS.filter(p => p.type === type);
+  if (type === "article" && state.filter !== "all") list = list.filter(p => p.category === state.filter);
+  grid.replaceChildren(...(list.length ? list.map(card) : [el("p","empty",t("empty"))]));
+}
+const render = () => { renderGrid("article"); renderGrid("news"); };
+
+function setLang(lang){
+  state.lang = lang;
+  try { localStorage.setItem("edma-lang", lang); } catch {}
+  document.documentElement.lang = lang;
+  document.documentElement.dir = dirOf(lang);
+  document.title = "EDMA | " + t("tagline");
+  $('meta[name="description"]').content = "EDMA – " + t("tagline");
+  $$("[data-i18n]").forEach(n => n.textContent = t(n.dataset.i18n));
+  $$("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+  render();
+}
+
+function openReader(raw){
+  const p = view(raw);
+  $("#rMeta").replaceChildren(...metaNodes(p));
+  $("#rTitle").textContent = p.title;
+  $("#rBody").textContent = p.body;
+  $("#rContent").lang = p.lang;
+  $("#rContent").dir = dirOf(p.lang);
+  $("#reader").showModal();
+  $("#reader").scrollTop = 0;
+}
+
+/* ========= 7. النوافذ ========= */
+$$("dialog").forEach(d => {
+  let downOutside = false;
+  d.addEventListener("pointerdown", e => downOutside = e.target === d);
+  d.addEventListener("click", e => {
+    if (e.target.closest("[data-close]")) d.close();
+    else if (e.target === d && downOutside && d.id !== "editor") d.close();
+  });
+});
+
+/* ========= 8. الإدارة والنشر ========= */
+function fillCategories(type, selected){
+  const sel = $("#postForm").elements.category;
+  sel.replaceChildren(...CATS[type].map(c => { const o = el("option","",t(c)); o.value = c; return o; }));
+  if (CATS[type].includes(selected)) sel.value = selected;
+}
+function openEditor(type, post){
+  if (!state.admin) return;
+  const form = $("#postForm"), f = form.elements;
+  form.reset();
+  form.querySelector(".err").textContent = "";
+  state.editing = post ? post.id : null;
+  f.type.value = post?.type ?? type;
+  fillCategories(f.type.value, post?.category);
+  f.lang.value = post?.lang ?? "ar";
+  for (const k of ["title","summary","body"]) f[k].value = post?.[k] ?? "";
+  $("#editorTitle").textContent = t(post ? "editPost" : "newPost");
+  form.querySelector("[type=submit]").textContent = t(post ? "save" : "publish");
+  $("#editor").showModal();
+}
+$("#postForm").elements.type.onchange = e => fillCategories(e.target.value);
+$$("[data-add]").forEach(b => b.onclick = () => openEditor(b.dataset.add));
+
+$("#postForm").onsubmit = async e => {
+  e.preventDefault();
+  if (!fb || !state.admin) return;
+  const form = e.target, f = form.elements, btn = form.querySelector("[type=submit]"), err = form.querySelector(".err");
+  const data = {
+    type: f.type.value,
+    category: f.category.value,
+    lang: f.lang.value,
+    title: f.title.value.trim(),
+    summary: f.summary.value.trim(),
+    body: f.body.value.trim()
+  };
+  if (!data.title || !data.summary || !data.body){ err.textContent = t("error"); return; }
+
+  const oldLabel = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = t("translating");
+  err.textContent = "";
+
+  try {
+    const translations = await buildTranslations(data);
+    const payload = { ...data, translations };
+    if (state.editing) {
+      await fb.updateDoc(fb.doc(fb.db,"posts",state.editing), {...payload, updatedAt:fb.serverTimestamp()});
+    } else {
+      await fb.addDoc(fb.collection(fb.db,"posts"), {...payload, createdAt:fb.serverTimestamp()});
+    }
+    $("#editor").close();
+    toast(state.editing ? "saved" : "published");
+  } catch (ex) {
+    console.error(ex);
+    err.textContent = t("error");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = oldLabel;
+  }
+};
+
+async function removePost(p){
+  if (!fb || !state.admin || !confirm(t("confirmDel"))) return;
+  try { await fb.deleteDoc(fb.doc(fb.db,"posts",p.id)); toast("deleted"); }
+  catch (ex) { console.error(ex); toast("error"); }
+}
+
+function setAdmin(on){
+  state.admin = on;
+  $("#adminBar").hidden = !on;
+  $$("[data-add]").forEach(b => { b.hidden = !on; });
+  if (!on) $("#editor").close();
+  render();
+}
+
+$("#adminLink").onclick = () => {
+  if (state.admin){ scrollTo({top:0}); return; }
+  if (!fb){ toast("noConfig"); return; }
+  $("#loginForm").reset();
+  $("#loginForm .err").textContent = "";
+  $("#loginDlg").showModal();
+};
+$("#loginForm").onsubmit = async e => {
+  e.preventDefault();
+  const form = e.target, err = form.querySelector(".err"), btn = form.querySelector("[type=submit]");
+  const email = form.elements.email.value.trim().toLowerCase();
+  if (email !== ADMIN_EMAIL){ err.textContent = t("notAdmin"); return; }
+  btn.disabled = true; err.textContent = "";
+  try {
+    const {user} = await fb.signInWithEmailAndPassword(fb.auth, email, form.elements.password.value);
+    if (!user.emailVerified){
+      await fb.sendEmailVerification(user);
+      await fb.signOut(fb.auth);
+      err.textContent = t("verify");
+      return;
+    }
+    $("#loginDlg").close();
+    toast("loginOk");
+  } catch (ex) { console.error(ex); err.textContent = t("loginFail"); }
+  finally { btn.disabled = false; }
+};
+$("#logoutBtn").onclick = () => fb && fb.signOut(fb.auth);
+
+/* ========= 9. Firebase ========= */
+async function initFirebase(){
+  if (Object.values(firebaseConfig).some(v => !v || v.includes("YOUR_"))) return;
+  state.loading = true; render();
+  const fail = ex => { console.error(ex); state.loading = false; render(); toast("loadFail"); };
+  const timer = setTimeout(() => { if (state.loading){ state.loading = false; render(); } }, 8000);
+  try {
+    const [app, auth, store] = await Promise.all([
+      import(SDK + "firebase-app.js"), import(SDK + "firebase-auth.js"), import(SDK + "firebase-firestore.js")
+    ]);
+    const instance = app.initializeApp(firebaseConfig);
+    fb = {...auth, ...store, auth:auth.getAuth(instance), db:store.getFirestore(instance)};
+
+    fb.onAuthStateChanged(fb.auth, user => setAdmin(!!user && user.email === ADMIN_EMAIL && user.emailVerified));
+
+    fb.onSnapshot(fb.query(fb.collection(fb.db,"posts"), fb.orderBy("createdAt","desc")), snap => {
+      clearTimeout(timer);
+      state.posts = snap.docs.map(d => {
+        const x = d.data({serverTimestamps:"estimate"});
+        const type = CATS[x.type] ? x.type : "article";
+        return {
+          id: d.id,
+          type,
+          category: CATS[type].includes(x.category) ? x.category : CATS[type][0],
+          lang: I18N[x.lang] ? x.lang : "ar",
+          title: String(x.title ?? ""),
+          summary: String(x.summary ?? ""),
+          body: String(x.body ?? ""),
+          translations: x.translations || {},
+          date: x.createdAt?.toDate?.() ?? null
+        };
+      });
+      state.loading = false;
+      render();
+    }, fail);
+  } catch (ex) { fail(ex); }
+}
+
+/* ========= 10. التفاعلات العامة ========= */
+$$("[data-lang]").forEach(b => b.onclick = () => setLang(b.dataset.lang));
+$$("[data-filter]").forEach(b => b.onclick = () => {
+  state.filter = b.dataset.filter;
+  $$("[data-filter]").forEach(x => x.setAttribute("aria-pressed", x === b));
+  renderGrid("article");
+});
+
+$("#copyBtn").onclick = async () => {
+  try { await navigator.clipboard.writeText(ADMIN_EMAIL); toast("copied"); }
+  catch {
+    const a = el("textarea"); a.value = ADMIN_EMAIL; a.style.position = "fixed"; a.style.opacity = "0";
+    document.body.append(a); a.select();
+    const ok = document.execCommand("copy"); a.remove();
+    toast(ok ? "copied" : "copyFail");
+  }
+};
+
+$$("[data-social]").forEach(a => {
+  const url = SOCIAL_LINKS[a.dataset.social];
+  if (url) a.href = url;
+  else { a.href = "#contact"; a.removeAttribute("target"); a.onclick = e => { e.preventDefault(); toast("soon"); }; }
+});
+
+function onScroll(){
+  const max = document.documentElement.scrollHeight - innerHeight;
+  $("#progress").style.transform = `scaleX(${max > 0 ? Math.min(scrollY / max, 1) : 0})`;
+  $("#toTop").classList.toggle("show", scrollY > 500);
+}
+addEventListener("scroll", onScroll, {passive:true});
+addEventListener("resize", onScroll);
+$("#toTop").onclick = () => scrollTo({top:0, behavior: reduced ? "auto" : "smooth"});
+
+$("#year").textContent = new Date().getFullYear();
+$$(".reveal").forEach(reveal);
+setLang(state.lang);
+onScroll();
+initFirebase();
+</script>
+<noscript><p style="text-align:center;padding:20px">يرجى تفعيل JavaScript لعرض الموقع. / Please enable JavaScript.</p></noscript>
+</body>
+</html>
