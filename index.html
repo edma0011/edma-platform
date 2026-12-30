@@ -82,6 +82,12 @@ h2::after{content:"";display:block;width:56px;height:3px;background:var(--gold);
 .tools .del{border-color:#a01818;color:#a01818}
 .empty{grid-column:1/-1;text-align:center;padding:30px;color:#7a6668}
 #news{background:var(--cream)}
+.card.photo{overflow:hidden}
+.card.photo .open{padding:0}
+.shot{display:block;width:100%;aspect-ratio:4/5;object-fit:contain;background:var(--deep)}
+.card.photo .meta{margin:0;padding:10px 14px}
+#rImage{display:block;width:100%;height:auto;border-radius:10px;margin-bottom:14px}
+#preview{display:block;max-width:220px;margin-top:10px;border-radius:10px}
 
 #contact{background:var(--deep);color:var(--cream);text-align:center}
 #contact h2{color:var(--gold)}
@@ -231,6 +237,7 @@ form .btn{width:100%;margin-top:18px;background:var(--red);color:var(--cream)}
     <button class="x" data-close aria-label="Close">×</button>
     <img class="r-logo" src="logo.jpg" alt="EDMA" onerror="this.style.display='none';">
     <div class="meta" id="rMeta"></div>
+    <img id="rImage" alt="" hidden>
     <div id="rContent">
       <img class="r-mark" src="logo.jpg" alt="" aria-hidden="true" onerror="this.style.display='none';">
       <div class="r-text">
@@ -276,6 +283,8 @@ form .btn{width:100%;margin-top:18px;background:var(--red);color:var(--cream)}
           </select>
         </label>
       </div>
+      <label id="imageField"><span data-i18n="image"></span><input type="file" name="image" accept="image/*"></label>
+      <img id="preview" alt="" hidden>
       <label><span data-i18n="title"></span><input name="title" maxlength="200" required></label>
       <label><span data-i18n="summary"></span><textarea name="summary" rows="2" maxlength="500" required></textarea></label>
       <label><span data-i18n="body"></span><textarea name="body" rows="9" maxlength="50000" required></textarea></label>
@@ -302,10 +311,10 @@ const TARGET_LANGS = ["ar", "en", "el", "de"];
 
 /* ========= 2. الترجمة ========= */
 const I18N = {
-ar:{navArticles:"المقالات",navNews:"الأخبار",navContact:"التواصل",tagline:"نشاطة حقوقية مسيحية مستقلة",lead:"منصة مستقلة تعنى بالدفاع عن الكرامة الإنسانية وحرية المعتقد، عبر التحليل والتوثيق والمتابعة.",cta:"اقرأ المقالات",all:"الكل",analysis:"تحليل",dossier:"ملف",opinion:"رأي",statement:"بيان",followup:"متابعة",readMore:"قراءة المزيد ←",empty:"لا توجد منشورات في هذا القسم بعد.",loading:"جارٍ التحميل…",sample:"نص تعريفي",contactText:"للمراسلة وإرسال المعلومات والاستفسارات:",copy:"نسخ البريد",copied:"تم نسخ البريد الإلكتروني",copyFail:"تعذّر النسخ، يرجى تحديد البريد ونسخه يدويًا",soon:"الرابط سيتوفر قريبًا",rights:"جميع الحقوق محفوظة",adminMode:"وضع الإدارة: تم تسجيل الدخول",logout:"تسجيل الخروج",addArticle:"+ إضافة مقال جديد",addNews:"+ إضافة خبر جديد",edit:"تعديل",del:"حذف",confirmDel:"هل تريد حذف هذا المنشور نهائيًا؟",deleted:"تم الحذف",loginTitle:"دخول الإدارة",email:"البريد الإلكتروني",password:"كلمة المرور",login:"تسجيل الدخول",loginOk:"تم تسجيل الدخول",loginFail:"تعذّر تسجيل الدخول. تحقق من البريد وكلمة المرور.",notAdmin:"هذا الحساب غير مخوّل بالإدارة.",verify:"أرسلنا رابط تأكيد إلى بريدك. افتحه ثم سجّل الدخول من جديد.",noConfig:"لم تُضف إعدادات Firebase بعد.",newPost:"منشور جديد",editPost:"تعديل المنشور",type:"النوع",article:"مقال",newsItem:"خبر",category:"التصنيف",language:"اللغة الأساسية",title:"العنوان",summary:"الملخص القصير",body:"النص الكامل",publish:"نشر الآن",save:"حفظ التعديلات",translating:"جارٍ الترجمة التلقائية والحفظ…",published:"تم النشر مع الترجمات",saved:"تم حفظ التعديلات والترجمات",error:"حدث خطأ. حاول مرة أخرى.",partial:"تم الحفظ، لكن بعض الترجمات لم تكتمل. عدّل المنشور واحفظه لاحقًا.",loadFail:"تعذّر تحميل المنشورات"},
-en:{navArticles:"Articles",navNews:"News",navContact:"Contact",tagline:"Independent Christian Human Rights Activism",lead:"An independent platform defending human dignity and freedom of belief through analysis, documentation and follow-up.",cta:"Read the articles",all:"All",analysis:"Analysis",dossier:"Dossier",opinion:"Opinion",statement:"Statement",followup:"Follow-up",readMore:"Read more →",empty:"Nothing published here yet.",loading:"Loading…",sample:"Introductory text",contactText:"For correspondence, information and enquiries:",copy:"Copy email",copied:"Email address copied",copyFail:"Could not copy. Please select the address and copy it.",soon:"Link coming soon",rights:"All rights reserved",adminMode:"Admin mode: signed in",logout:"Sign out",addArticle:"+ New article",addNews:"+ New news item",edit:"Edit",del:"Delete",confirmDel:"Delete this post permanently?",deleted:"Deleted",loginTitle:"Admin sign-in",email:"Email",password:"Password",login:"Sign in",loginOk:"Signed in",loginFail:"Sign-in failed. Check your email and password.",notAdmin:"This account is not authorised.",verify:"We sent a verification link to your email. Open it, then sign in again.",noConfig:"Firebase has not been configured yet.",newPost:"New post",editPost:"Edit post",type:"Type",article:"Article",newsItem:"News",category:"Category",language:"Primary language",title:"Title",summary:"Short summary",body:"Full text",publish:"Publish now",save:"Save changes",translating:"Auto-translating and saving…",published:"Published with translations",saved:"Changes and translations saved",error:"Something went wrong. Please try again.",partial:"Saved, but some translations failed. Edit and save again later.",loadFail:"Could not load posts"},
-el:{navArticles:"Άρθρα",navNews:"Νέα",navContact:"Επικοινωνία",tagline:"Ανεξάρτητος χριστιανικός ακτιβισμός για τα ανθρώπινα δικαιώματα",lead:"Ανεξάρτητη πλατφόρμα για την υπεράσπιση της ανθρώπινης αξιοπρέπειας και της ελευθερίας της πίστης, με ανάλυση, τεκμηρίωση και παρακολούθηση.",cta:"Διαβάστε τα άρθρα",all:"Όλα",analysis:"Ανάλυση",dossier:"Φάκελος",opinion:"Άποψη",statement:"Ανακοίνωση",followup:"Παρακολούθηση",readMore:"Περισσότερα →",empty:"Δεν υπάρχουν ακόμη δημοσιεύσεις.",loading:"Φόρτωση…",sample:"Εισαγωγικό κείμενο",contactText:"Για αλληλογραφία, πληροφορίες και ερωτήσεις:",copy:"Αντιγραφή email",copied:"Το email αντιγράφηκε",copyFail:"Η αντιγραφή απέτυχε. Αντιγράψτε τη διεύθυνση χειροκίνητα.",soon:"Ο σύνδεσμος έρχεται σύντομα",rights:"Με την επιφύλαξη παντός δικαιώματος",adminMode:"Λειτουργία διαχειριστή: συνδεδεμένος",logout:"Αποσύνδεση",addArticle:"+ Νέο άρθρο",addNews:"+ Νέα είδηση",edit:"Επεξεργασία",del:"Διαγραφή",confirmDel:"Να διαγραφεί οριστικά η δημοσίευση;",deleted:"Διαγράφηκε",loginTitle:"Σύνδεση διαχειριστή",email:"Email",password:"Κωδικός",login:"Σύνδεση",loginOk:"Συνδεθήκατε",loginFail:"Η σύνδεση απέτυχε. Ελέγξτε email και κωδικό.",notAdmin:"Ο λογαριασμός δεν είναι εξουσιοδοτημένος.",verify:"Στείλαμε σύνδεσμο επαλήθευσης στο email σας. Ανοίξτε τον και συνδεθείτε ξανά.",noConfig:"Το Firebase δεν έχει ρυθμιστεί ακόμη.",newPost:"Νέα δημοσίευση",editPost:"Επεξεργασία δημοσίευσης",type:"Τύπος",article:"Άρθρο",newsItem:"Είδηση",category:"Κατηγορία",language:"Κύρια γλώσσα",title:"Τίτλος",summary:"Σύντομη περίληψη",body:"Πλήρες κείμενο",publish:"Δημοσίευση",save:"Αποθήκευση",translating:"Αυτόματη μετάφραση και αποθήκευση…",published:"Δημοσιεύτηκε με μεταφράσεις",saved:"Οι αλλαγές αποθηκεύτηκαν",error:"Παρουσιάστηκε σφάλμα. Δοκιμάστε ξανά.",partial:"Αποθηκεύτηκε, αλλά ορισμένες μεταφράσεις απέτυχαν. Δοκιμάστε ξανά αργότερα.",loadFail:"Αδυναμία φόρτωσης δημοσιεύσεων"},
-de:{navArticles:"Artikel",navNews:"Nachrichten",navContact:"Kontakt",tagline:"Unabhängiger christlicher Menschenrechtsaktivismus",lead:"Eine unabhängige Plattform, die durch Analyse, Dokumentation und Begleitung für Menschenwürde und Glaubensfreiheit eintritt.",cta:"Artikel lesen",all:"Alle",analysis:"Analyse",dossier:"Dossier",opinion:"Meinung",statement:"Erklärung",followup:"Update",readMore:"Weiterlesen →",empty:"Hier wurde noch nichts veröffentlicht.",loading:"Wird geladen…",sample:"Einführungstext",contactText:"Für Zuschriften, Hinweise und Anfragen:",copy:"E-Mail kopieren",copied:"E-Mail-Adresse kopiert",copyFail:"Kopieren fehlgeschlagen. Bitte manuell kopieren.",soon:"Link folgt in Kürze",rights:"Alle Rechte vorbehalten",adminMode:"Admin-Modus: angemeldet",logout:"Abmelden",addArticle:"+ Neuer Artikel",addNews:"+ Neue Nachricht",edit:"Bearbeiten",del:"Löschen",confirmDel:"Diesen Beitrag endgültig löschen?",deleted:"Gelöscht",loginTitle:"Admin-Anmeldung",email:"E-Mail",password:"Passwort",login:"Anmelden",loginOk:"Angemeldet",loginFail:"Anmeldung fehlgeschlagen. Bitte E-Mail und Passwort prüfen.",notAdmin:"Dieses Konto ist nicht berechtigt.",verify:"Wir haben Ihnen einen Bestätigungslink gesendet. Öffnen Sie ihn und melden Sie sich erneut an.",noConfig:"Firebase ist noch nicht konfiguriert.",newPost:"Neuer Beitrag",editPost:"Beitrag bearbeiten",type:"Art",article:"Artikel",newsItem:"Nachricht",category:"Kategorie",language:"Hauptsprache",title:"Titel",summary:"Kurzfassung",body:"Volltext",publish:"Jetzt veröffentlichen",save:"Änderungen speichern",translating:"Automatische Übersetzung läuft…",published:"Mit Übersetzungen veröffentlicht",saved:"Änderungen gespeichert",error:"Etwas ist schiefgelaufen. Bitte erneut versuchen.",partial:"Gespeichert, aber einige Übersetzungen fehlen. Später erneut speichern.",loadFail:"Beiträge konnten nicht geladen werden"}
+ar:{navArticles:"المقالات",navNews:"الأخبار",navContact:"التواصل",tagline:"نشاطة حقوقية مسيحية مستقلة",lead:"منصة مستقلة تعنى بالدفاع عن الكرامة الإنسانية وحرية المعتقد، عبر التحليل والتوثيق والمتابعة.",cta:"اقرأ المقالات",all:"الكل",analysis:"تحليل",dossier:"ملف",opinion:"رأي",statement:"بيان",followup:"متابعة",readMore:"قراءة المزيد ←",empty:"لا توجد منشورات في هذا القسم بعد.",loading:"جارٍ التحميل…",sample:"نص تعريفي",contactText:"للمراسلة وإرسال المعلومات والاستفسارات:",copy:"نسخ البريد",copied:"تم نسخ البريد الإلكتروني",copyFail:"تعذّر النسخ، يرجى تحديد البريد ونسخه يدويًا",soon:"الرابط سيتوفر قريبًا",rights:"جميع الحقوق محفوظة",adminMode:"وضع الإدارة: تم تسجيل الدخول",logout:"تسجيل الخروج",addArticle:"+ إضافة مقال جديد",addNews:"+ إضافة خبر جديد",edit:"تعديل",del:"حذف",confirmDel:"هل تريد حذف هذا المنشور نهائيًا؟",deleted:"تم الحذف",loginTitle:"دخول الإدارة",email:"البريد الإلكتروني",password:"كلمة المرور",login:"تسجيل الدخول",loginOk:"تم تسجيل الدخول",loginFail:"تعذّر تسجيل الدخول. تحقق من البريد وكلمة المرور.",notAdmin:"هذا الحساب غير مخوّل بالإدارة.",verify:"أرسلنا رابط تأكيد إلى بريدك. افتحه ثم سجّل الدخول من جديد.",noConfig:"لم تُضف إعدادات Firebase بعد.",newPost:"منشور جديد",editPost:"تعديل المنشور",type:"النوع",article:"مقال",newsItem:"خبر",category:"التصنيف",language:"اللغة الأساسية",title:"العنوان",summary:"الملخص القصير",body:"النص الكامل",publish:"نشر الآن",save:"حفظ التعديلات",translating:"جارٍ الترجمة التلقائية والحفظ…",published:"تم النشر مع الترجمات",saved:"تم حفظ التعديلات والترجمات",error:"حدث خطأ. حاول مرة أخرى.",partial:"تم الحفظ، لكن بعض الترجمات لم تكتمل. عدّل المنشور واحفظه لاحقًا.",image:"صورة الخبر",imageRequired:"أضف صورة الخبر",badImage:"تعذّرت قراءة الصورة",loadFail:"تعذّر تحميل المنشورات"},
+en:{navArticles:"Articles",navNews:"News",navContact:"Contact",tagline:"Independent Christian Human Rights Activism",lead:"An independent platform defending human dignity and freedom of belief through analysis, documentation and follow-up.",cta:"Read the articles",all:"All",analysis:"Analysis",dossier:"Dossier",opinion:"Opinion",statement:"Statement",followup:"Follow-up",readMore:"Read more →",empty:"Nothing published here yet.",loading:"Loading…",sample:"Introductory text",contactText:"For correspondence, information and enquiries:",copy:"Copy email",copied:"Email address copied",copyFail:"Could not copy. Please select the address and copy it.",soon:"Link coming soon",rights:"All rights reserved",adminMode:"Admin mode: signed in",logout:"Sign out",addArticle:"+ New article",addNews:"+ New news item",edit:"Edit",del:"Delete",confirmDel:"Delete this post permanently?",deleted:"Deleted",loginTitle:"Admin sign-in",email:"Email",password:"Password",login:"Sign in",loginOk:"Signed in",loginFail:"Sign-in failed. Check your email and password.",notAdmin:"This account is not authorised.",verify:"We sent a verification link to your email. Open it, then sign in again.",noConfig:"Firebase has not been configured yet.",newPost:"New post",editPost:"Edit post",type:"Type",article:"Article",newsItem:"News",category:"Category",language:"Primary language",title:"Title",summary:"Short summary",body:"Full text",publish:"Publish now",save:"Save changes",translating:"Auto-translating and saving…",published:"Published with translations",saved:"Changes and translations saved",error:"Something went wrong. Please try again.",partial:"Saved, but some translations failed. Edit and save again later.",image:"News image",imageRequired:"Please add the news image",badImage:"Could not read the image",loadFail:"Could not load posts"},
+el:{navArticles:"Άρθρα",navNews:"Νέα",navContact:"Επικοινωνία",tagline:"Ανεξάρτητος χριστιανικός ακτιβισμός για τα ανθρώπινα δικαιώματα",lead:"Ανεξάρτητη πλατφόρμα για την υπεράσπιση της ανθρώπινης αξιοπρέπειας και της ελευθερίας της πίστης, με ανάλυση, τεκμηρίωση και παρακολούθηση.",cta:"Διαβάστε τα άρθρα",all:"Όλα",analysis:"Ανάλυση",dossier:"Φάκελος",opinion:"Άποψη",statement:"Ανακοίνωση",followup:"Παρακολούθηση",readMore:"Περισσότερα →",empty:"Δεν υπάρχουν ακόμη δημοσιεύσεις.",loading:"Φόρτωση…",sample:"Εισαγωγικό κείμενο",contactText:"Για αλληλογραφία, πληροφορίες και ερωτήσεις:",copy:"Αντιγραφή email",copied:"Το email αντιγράφηκε",copyFail:"Η αντιγραφή απέτυχε. Αντιγράψτε τη διεύθυνση χειροκίνητα.",soon:"Ο σύνδεσμος έρχεται σύντομα",rights:"Με την επιφύλαξη παντός δικαιώματος",adminMode:"Λειτουργία διαχειριστή: συνδεδεμένος",logout:"Αποσύνδεση",addArticle:"+ Νέο άρθρο",addNews:"+ Νέα είδηση",edit:"Επεξεργασία",del:"Διαγραφή",confirmDel:"Να διαγραφεί οριστικά η δημοσίευση;",deleted:"Διαγράφηκε",loginTitle:"Σύνδεση διαχειριστή",email:"Email",password:"Κωδικός",login:"Σύνδεση",loginOk:"Συνδεθήκατε",loginFail:"Η σύνδεση απέτυχε. Ελέγξτε email και κωδικό.",notAdmin:"Ο λογαριασμός δεν είναι εξουσιοδοτημένος.",verify:"Στείλαμε σύνδεσμο επαλήθευσης στο email σας. Ανοίξτε τον και συνδεθείτε ξανά.",noConfig:"Το Firebase δεν έχει ρυθμιστεί ακόμη.",newPost:"Νέα δημοσίευση",editPost:"Επεξεργασία δημοσίευσης",type:"Τύπος",article:"Άρθρο",newsItem:"Είδηση",category:"Κατηγορία",language:"Κύρια γλώσσα",title:"Τίτλος",summary:"Σύντομη περίληψη",body:"Πλήρες κείμενο",publish:"Δημοσίευση",save:"Αποθήκευση",translating:"Αυτόματη μετάφραση και αποθήκευση…",published:"Δημοσιεύτηκε με μεταφράσεις",saved:"Οι αλλαγές αποθηκεύτηκαν",error:"Παρουσιάστηκε σφάλμα. Δοκιμάστε ξανά.",partial:"Αποθηκεύτηκε, αλλά ορισμένες μεταφράσεις απέτυχαν. Δοκιμάστε ξανά αργότερα.",image:"Εικόνα είδησης",imageRequired:"Προσθέστε την εικόνα",badImage:"Η εικόνα δεν διαβάζεται",loadFail:"Αδυναμία φόρτωσης δημοσιεύσεων"},
+de:{navArticles:"Artikel",navNews:"Nachrichten",navContact:"Kontakt",tagline:"Unabhängiger christlicher Menschenrechtsaktivismus",lead:"Eine unabhängige Plattform, die durch Analyse, Dokumentation und Begleitung für Menschenwürde und Glaubensfreiheit eintritt.",cta:"Artikel lesen",all:"Alle",analysis:"Analyse",dossier:"Dossier",opinion:"Meinung",statement:"Erklärung",followup:"Update",readMore:"Weiterlesen →",empty:"Hier wurde noch nichts veröffentlicht.",loading:"Wird geladen…",sample:"Einführungstext",contactText:"Für Zuschriften, Hinweise und Anfragen:",copy:"E-Mail kopieren",copied:"E-Mail-Adresse kopiert",copyFail:"Kopieren fehlgeschlagen. Bitte manuell kopieren.",soon:"Link folgt in Kürze",rights:"Alle Rechte vorbehalten",adminMode:"Admin-Modus: angemeldet",logout:"Abmelden",addArticle:"+ Neuer Artikel",addNews:"+ Neue Nachricht",edit:"Bearbeiten",del:"Löschen",confirmDel:"Diesen Beitrag endgültig löschen?",deleted:"Gelöscht",loginTitle:"Admin-Anmeldung",email:"E-Mail",password:"Passwort",login:"Anmelden",loginOk:"Angemeldet",loginFail:"Anmeldung fehlgeschlagen. Bitte E-Mail und Passwort prüfen.",notAdmin:"Dieses Konto ist nicht berechtigt.",verify:"Wir haben Ihnen einen Bestätigungslink gesendet. Öffnen Sie ihn und melden Sie sich erneut an.",noConfig:"Firebase ist noch nicht konfiguriert.",newPost:"Neuer Beitrag",editPost:"Beitrag bearbeiten",type:"Art",article:"Artikel",newsItem:"Nachricht",category:"Kategorie",language:"Hauptsprache",title:"Titel",summary:"Kurzfassung",body:"Volltext",publish:"Jetzt veröffentlichen",save:"Änderungen speichern",translating:"Automatische Übersetzung läuft…",published:"Mit Übersetzungen veröffentlicht",saved:"Änderungen gespeichert",error:"Etwas ist schiefgelaufen. Bitte erneut versuchen.",partial:"Gespeichert, aber einige Übersetzungen fehlen. Später erneut speichern.",image:"Nachrichtenbild",imageRequired:"Bitte ein Bild hinzufügen",badImage:"Bild konnte nicht gelesen werden",loadFail:"Beiträge konnten nicht geladen werden"}
 };
 
 /* ========= 3. دالة الترجمة التلقائية ========= */
@@ -400,6 +409,19 @@ const observer = (!reduced && "IntersectionObserver" in window)
 if (observer) document.documentElement.classList.add("js");
 const reveal = n => observer && observer.observe(n);
 
+/* ========= صور الأخبار: مخزنة في newsImages وتُحمَّل عند ظهورها فقط ========= */
+const imageCache = new Map();
+function loadImage(id){
+  if (!imageCache.has(id)) imageCache.set(id, fb.getDoc(fb.doc(fb.db,"newsImages",id))
+    .then(d => d.data()?.data || "")
+    .catch(ex => { console.error(ex); imageCache.delete(id); return ""; }));
+  return imageCache.get(id);
+}
+const lazy = "IntersectionObserver" in window
+  ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ lazy.unobserve(e.target); fillImage(e.target); } }), {rootMargin:"300px"})
+  : null;
+async function fillImage(img){ const src = await loadImage(img.dataset.id); if (src) img.src = src; }
+
 /* ========= 6. العرض ========= */
 function view(p){
   if (p.isDefault){
@@ -436,7 +458,12 @@ function card(raw){
   const meta = el("div","meta"); meta.append(...metaNodes(p));
   const content = el("div"); content.lang = p.lang; content.dir = dirOf(p.lang);
   content.append(el("h3","",p.title), el("p","",p.summary));
-  open.append(meta, content, el("span","more",t("readMore")));
+  if (p.type === "news" && p.hasImage){
+    c.classList.add("photo");
+    const img = el("img","shot"); img.alt = p.title; img.dataset.id = p.id;
+    lazy ? lazy.observe(img) : fillImage(img);
+    open.append(img, meta);
+  } else open.append(meta, content, el("span","more",t("readMore")));
   open.onclick = () => openReader(raw);
   c.append(open);
   if (state.admin && !raw.isDefault){
@@ -476,6 +503,10 @@ function openReader(raw){
   $("#rMeta").replaceChildren(...metaNodes(p));
   $("#rTitle").textContent = p.title;
   $("#rBody").textContent = p.body;
+  $(".r-mark").hidden = !p.body;
+  const pic = $("#rImage");
+  pic.hidden = true; pic.removeAttribute("src"); pic.alt = p.title; pic.dataset.id = p.hasImage ? p.id : "";
+  if (p.type === "news" && p.hasImage) loadImage(p.id).then(src => { if (src && pic.dataset.id === p.id){ pic.src = src; pic.hidden = false; } });
   $("#rContent").lang = p.lang;
   $("#rContent").dir = dirOf(p.lang);
   $("#reader").showModal();
@@ -498,6 +529,32 @@ function fillCategories(type, selected){
   sel.replaceChildren(...CATS[type].map(c => { const o = el("option","",t(c)); o.value = c; return o; }));
   if (CATS[type].includes(selected)) sel.value = selected;
 }
+let picked = "";
+function typeFields(){
+  const f = $("#postForm").elements, news = f.type.value === "news";
+  $("#imageField").hidden = !news;
+  $("#preview").hidden = !news || !$("#preview").getAttribute("src");
+  f.summary.required = f.body.required = !news;
+}
+// تصغير الصورة وضغطها لتناسب قاعدة البيانات المجانية
+async function compress(file){
+  const url = URL.createObjectURL(file);
+  try {
+    const img = new Image(); img.src = url; await img.decode();
+    for (let width = Math.min(1080, img.naturalWidth); width > 200; width = Math.round(width * .8)){
+      const canvas = document.createElement("canvas");
+      canvas.width = width; canvas.height = Math.round(img.naturalHeight * width / img.naturalWidth);
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#fff"; ctx.fillRect(0,0,canvas.width,canvas.height);
+      ctx.drawImage(img,0,0,canvas.width,canvas.height);
+      for (const q of [.85,.75,.65]){
+        const data = canvas.toDataURL("image/jpeg", q);
+        if (data.length < 400000) return data;
+      }
+    }
+    throw new Error("image too large");
+  } finally { URL.revokeObjectURL(url); }
+}
 function openEditor(type, post){
   if (!state.admin) return;
   const form = $("#postForm"), f = form.elements;
@@ -506,13 +563,27 @@ function openEditor(type, post){
   state.editing = post ? post.id : null;
   f.type.value = post?.type ?? type;
   fillCategories(f.type.value, post?.category);
+  picked = "";
+  const preview = $("#preview"); preview.removeAttribute("src");
+  if (post?.hasImage) loadImage(post.id).then(src => { if (src && !picked && state.editing === post.id){ preview.src = src; typeFields(); } });
+  typeFields();
   f.lang.value = post?.lang ?? "ar";
   for (const k of ["title","summary","body"]) f[k].value = post?.[k] ?? "";
   $("#editorTitle").textContent = t(post ? "editPost" : "newPost");
   form.querySelector("[type=submit]").textContent = t(post ? "save" : "publish");
   $("#editor").showModal();
 }
-$("#postForm").elements.type.onchange = e => fillCategories(e.target.value);
+$("#postForm").elements.type.onchange = e => { fillCategories(e.target.value); typeFields(); };
+$("#postForm").elements.image.onchange = async e => {
+  const file = e.target.files[0], err = $("#postForm .err");
+  picked = ""; err.textContent = "";
+  $("#preview").removeAttribute("src"); typeFields();
+  if (!file) return;
+  const btn = $("#postForm [type=submit]"); btn.disabled = true;
+  try { picked = await compress(file); $("#preview").src = picked; typeFields(); }
+  catch (ex) { console.error(ex); err.textContent = t("badImage"); }
+  finally { btn.disabled = false; }
+};
 $$("[data-add]").forEach(b => b.onclick = () => openEditor(b.dataset.add));
 
 $("#postForm").onsubmit = async e => {
@@ -527,7 +598,10 @@ $("#postForm").onsubmit = async e => {
     summary: f.summary.value.trim(),
     body: f.body.value.trim()
   };
-  if (!data.title || !data.summary || !data.body){ err.textContent = t("error"); return; }
+  const old = state.posts.find(p => p.id === state.editing);
+  const hasImage = data.type === "news" && (!!picked || !!old?.hasImage);
+  if (data.type === "news" && !hasImage){ err.textContent = t("imageRequired"); return; }
+  if (!data.title || (data.type === "article" && (!data.summary || !data.body))){ err.textContent = t("error"); return; }
 
   const oldLabel = btn.textContent;
   btn.disabled = true;
@@ -536,12 +610,17 @@ $("#postForm").onsubmit = async e => {
 
   try {
     const translations = await buildTranslations(data);
-    const payload = { ...data, translations };
-    if (state.editing) {
-      await fb.updateDoc(fb.doc(fb.db,"posts",state.editing), {...payload, updatedAt:fb.serverTimestamp()});
-    } else {
-      await fb.addDoc(fb.collection(fb.db,"posts"), {...payload, createdAt:fb.serverTimestamp()});
-    }
+    const payload = { ...data, translations, hasImage };
+    // المنشور وصورته يُحفظان معًا أو لا يُحفظ أي منهما
+    const batch = fb.writeBatch(fb.db);
+    const ref = state.editing ? fb.doc(fb.db,"posts",state.editing) : fb.doc(fb.collection(fb.db,"posts"));
+    if (state.editing) batch.update(ref, {...payload, updatedAt:fb.serverTimestamp()});
+    else batch.set(ref, {...payload, createdAt:fb.serverTimestamp()});
+    const imageRef = fb.doc(fb.db,"newsImages",ref.id);
+    if (hasImage && picked){ batch.set(imageRef, {data:picked}); imageCache.set(ref.id, Promise.resolve(picked)); }
+    else if (!hasImage && old?.hasImage) batch.delete(imageRef);
+    try { await batch.commit(); }
+    catch (ex) { imageCache.delete(ref.id); throw ex; }
     $("#editor").close();
     const complete = TARGET_LANGS.every(l => l === data.lang || translations[l]);
     toast(!complete ? "partial" : state.editing ? "saved" : "published");
@@ -556,7 +635,14 @@ $("#postForm").onsubmit = async e => {
 
 async function removePost(p){
   if (!fb || !state.admin || !confirm(t("confirmDel"))) return;
-  try { await fb.deleteDoc(fb.doc(fb.db,"posts",p.id)); toast("deleted"); }
+  try {
+    const batch = fb.writeBatch(fb.db);
+    batch.delete(fb.doc(fb.db,"posts",p.id));
+    if (p.hasImage) batch.delete(fb.doc(fb.db,"newsImages",p.id));
+    await batch.commit();
+    imageCache.delete(p.id);
+    toast("deleted");
+  }
   catch (ex) { console.error(ex); toast("error"); }
 }
 
@@ -625,6 +711,7 @@ async function initFirebase(){
           summary: String(x.summary ?? ""),
           body: String(x.body ?? ""),
           translations: x.translations || {},
+          hasImage: x.hasImage === true,
           date: x.createdAt?.toDate?.() ?? null
         };
       });
