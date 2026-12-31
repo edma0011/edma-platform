@@ -1,0 +1,56 @@
+[
+  {
+    "type": "news",
+    "category": "statement",
+    "date": "2026-12-30",
+    "image": "news-zaidal.jpg",
+    "lang": "ar",
+    "title": "إحراق شجرة الميلاد في بلدة زيدل ريف حمص",
+    "summary": "في حادثة مؤسفة، أقدم شخصان ملثمان يستقلان دراجة نارية على إضرام النار في شجرة الميلاد ببلدة زيدل في ريف حمص، قبل أن يلوذا بالفرار إلى جهة مجهولة.",
+    "body": "في حادثة مؤسفة، أقدم شخصان ملثمان يستقلان دراجة نارية على إضرام النار في شجرة الميلاد ببلدة زيدل في ريف حمص، قبل أن يلوذا بالفرار إلى جهة مجهولة.",
+    "translations": {
+      "en": {
+        "title": "Christmas tree set ablaze in Zaidal, Homs countryside",
+        "summary": "In a regrettable incident, two masked men on a motorcycle set fire to the Christmas tree in the town of Zaidal in the Homs countryside before fleeing to an unknown destination.",
+        "body": "In a regrettable incident, two masked men on a motorcycle set fire to the Christmas tree in the town of Zaidal in the Homs countryside before fleeing to an unknown destination."
+      },
+      "el": {
+        "title": "Εμπρησμός του χριστουγεννιάτικου δέντρου στη Ζάινταλ, στην ύπαιθρο της Χομς",
+        "summary": "Σε ένα λυπηρό περιστατικό, δύο κουκουλοφόροι με μοτοσικλέτα έβαλαν φωτιά στο χριστουγεννιάτικο δέντρο της κωμόπολης Ζάινταλ, στην ύπαιθρο της Χομς, και διέφυγαν προς άγνωστη κατεύθυνση.",
+        "body": "Σε ένα λυπηρό περιστατικό, δύο κουκουλοφόροι με μοτοσικλέτα έβαλαν φωτιά στο χριστουγεννιάτικο δέντρο της κωμόπολης Ζάινταλ, στην ύπαιθρο της Χομς, και διέφυγαν προς άγνωστη κατεύθυνση."
+      },
+      "de": {
+        "title": "Weihnachtsbaum in Zaidal im Umland von Homs in Brand gesteckt",
+        "summary": "Bei einem bedauerlichen Vorfall setzten zwei maskierte Männer auf einem Motorrad den Weihnachtsbaum in der Ortschaft Zaidal im Umland von Homs in Brand und flüchteten an einen unbekannten Ort.",
+        "body": "Bei einem bedauerlichen Vorfall setzten zwei maskierte Männer auf einem Motorrad den Weihnachtsbaum in der Ortschaft Zaidal im Umland von Homs in Brand und flüchteten an einen unbekannten Ort."
+      }
+    }
+  },
+  {
+    "type": "news",
+    "category": "statement",
+    "date": "2026-12-27",
+    "image": "news-bab-touma.jpg",
+    "lang": "ar",
+    "title": "اعتقال مارك عبيد مالك مطاعم في حي باب توما في العاصمة دمشق",
+    "summary": "وأنباء عن اقتحام منازل عائلته وتخريبها ونهب أموال ومستودعات تعود للعائلة.",
+    "body": "دمشق ـ باب توما: اعتقال مارك عبيد، مالك مطاعم في الحي، وأنباء عن اقتحام منازل عائلته وتخريبها ونهب أموال ومستودعات تعود للعائلة.",
+    "translations": {
+      "en": {
+        "title": "Restaurant owner Mark Obeid arrested in Bab Touma, Damascus",
+        "summary": "Reports say his family's homes were raided and vandalised, and family money and warehouses looted.",
+        "body": "Damascus, Bab Touma: Mark Obeid, a restaurant owner in the neighbourhood, has been arrested. Reports say his family's homes were raided and vandalised, and family money and warehouses looted."
+      },
+      "el": {
+        "title": "Σύλληψη του Μαρκ Ομπέιντ, ιδιοκτήτη εστιατορίων στο Μπαμπ Τούμα της Δαμασκού",
+        "summary": "Πληροφορίες αναφέρουν εισβολή και καταστροφές στα σπίτια της οικογένειάς του και λεηλασία χρημάτων και αποθηκών.",
+        "body": "Δαμασκός, Μπαμπ Τούμα: Συνελήφθη ο Μαρκ Ομπέιντ, ιδιοκτήτης εστιατορίων στη συνοικία. Πληροφορίες αναφέρουν ότι εισέβαλαν στα σπίτια της οικογένειάς του, τα κατέστρεψαν και λεηλάτησαν χρήματα και αποθήκες της."
+      },
+      "de": {
+        "title": "Restaurantbesitzer Mark Obeid in Bab Touma, Damaskus, festgenommen",
+        "summary": "Berichten zufolge wurden die Häuser seiner Familie gestürmt und verwüstet sowie Geld und Lager geplündert.",
+        "body": "Damaskus, Bab Touma: Mark Obeid, Restaurantbesitzer im Viertel, wurde festgenommen. Berichten zufolge wurden die Häuser seiner Familie gestürmt und verwüstet sowie Geld und Lager der Familie geplündert."
+      }
+    }
+  }
+]
