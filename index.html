@@ -143,12 +143,6 @@ form .btn{width:100%;margin-top:18px;background:var(--red);color:var(--cream)}
 <div id="progress" aria-hidden="true"></div>
 
 <header>
-  <div id="adminBar" hidden>
-    <div class="wrap">
-      <span data-i18n="adminMode"></span>
-      <button class="btn ghost" id="logoutBtn" data-i18n="logout"></button>
-    </div>
-  </div>
   <div class="wrap bar">
     <a class="brand" href="#top">
       <img src="logo.jpg" alt="EDMA" onerror="this.style.display='none';">
@@ -180,7 +174,6 @@ form .btn{width:100%;margin-top:18px;background:var(--red);color:var(--cream)}
     <div class="wrap">
       <div class="sec-head reveal">
         <h2 data-i18n="navArticles"></h2>
-        <button class="btn" data-add="article" data-i18n="addArticle" hidden></button>
       </div>
       <div class="filters reveal">
         <button data-filter="all" data-i18n="all" aria-pressed="true"></button>
@@ -196,7 +189,6 @@ form .btn{width:100%;margin-top:18px;background:var(--red);color:var(--cream)}
     <div class="wrap">
       <div class="sec-head reveal">
         <h2 data-i18n="navNews"></h2>
-        <button class="btn" data-add="news" data-i18n="addNews" hidden></button>
       </div>
       <div class="grid" id="newsGrid"></div>
     </div>
@@ -226,7 +218,6 @@ form .btn{width:100%;margin-top:18px;background:var(--red);color:var(--cream)}
 
 <footer>
   <p>© <span id="year"></span> EDMA — <span data-i18n="rights"></span></p>
-  <button id="adminLink">دخول الإدارة / Admin</button>
 </footer>
 
 <button id="toTop" aria-label="Top">↑</button>
@@ -248,65 +239,10 @@ form .btn{width:100%;margin-top:18px;background:var(--red);color:var(--cream)}
   </div>
 </dialog>
 
-<dialog id="loginDlg" class="small">
-  <div class="d-in">
-    <button class="x" data-close aria-label="Close">×</button>
-    <h3 data-i18n="loginTitle"></h3>
-    <form id="loginForm">
-      <label><span data-i18n="email"></span><input type="email" name="email" dir="ltr" autocomplete="username" required></label>
-      <label><span data-i18n="password"></span><input type="password" name="password" dir="ltr" autocomplete="current-password" required></label>
-      <p class="err" role="alert"></p>
-      <button class="btn" type="submit" data-i18n="login"></button>
-    </form>
-  </div>
-</dialog>
-
-<dialog id="editor">
-  <div class="d-in">
-    <button class="x" data-close aria-label="Close">×</button>
-    <h3 id="editorTitle"></h3>
-    <form id="postForm">
-      <div class="row">
-        <label><span data-i18n="type"></span>
-          <select name="type">
-            <option value="article" data-i18n="article"></option>
-            <option value="news" data-i18n="newsItem"></option>
-          </select>
-        </label>
-        <label><span data-i18n="category"></span><select name="category"></select></label>
-        <label><span data-i18n="language"></span>
-          <select name="lang">
-            <option value="ar">العربية</option>
-            <option value="en">EN</option>
-            <option value="el">Ελληνικά</option>
-            <option value="de">DE</option>
-          </select>
-        </label>
-      </div>
-      <label id="imageField"><span data-i18n="image"></span><input type="file" name="image" accept="image/*"></label>
-      <img id="preview" alt="" hidden>
-      <label><span data-i18n="title"></span><input name="title" maxlength="200" required></label>
-      <label><span data-i18n="summary"></span><textarea name="summary" rows="2" maxlength="500" required></textarea></label>
-      <label><span data-i18n="body"></span><textarea name="body" rows="9" maxlength="50000" required></textarea></label>
-      <p class="err" role="alert"></p>
-      <button class="btn" type="submit"></button>
-    </form>
-  </div>
-</dialog>
-
 <script type="module">
 /* ========= 1. الإعدادات ========= */
-const firebaseConfig = {
-  apiKey: "AIzaSyBIlEi4Xe66SFjWEDk-qwlQkK1sxamIeZA",
-  authDomain: "edma2027-official.firebaseapp.com",
-  projectId: "edma2027-official",
-  storageBucket: "edma2027-official.firebasestorage.app",
-  messagingSenderId: "132257492238",
-  appId: "1:132257492238:web:7e56b645fdd4bfbe673b5f"
-};
 const SOCIAL_LINKS = { instagram: "", facebook: "", tiktok: "" };
 const ADMIN_EMAIL = "edma.press.official@gmail.com";
-const SDK = "https://www.gstatic.com/firebasejs/10.14.1/";
 const TARGET_LANGS = ["ar", "en", "el", "de"];
 
 /* ========= 2. الترجمة ========= */
@@ -321,63 +257,6 @@ de:{navArticles:"Artikel",navNews:"Nachrichten",navContact:"Kontakt",tagline:"Un
 // خدمة MyMemory تقبل 500 بايت كحد أقصى للطلب (الحرف العربي = 2 بايت)
 const bytes = v => new TextEncoder().encode(v).length;
 
-async function translateChunk(text, from, to) {
-  const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${from}|${to}&de=${encodeURIComponent(ADMIN_EMAIL)}`;
-  const res = await fetch(url);
-  if (!res.ok) throw new Error("Translation API error " + res.status);
-  const json = await res.json();
-  // عند تجاوز الحد تعيد الخدمة رسالة خطأ مكان الترجمة، فلا نحفظها
-  const out = json?.responseData?.translatedText;
-  if (Number(json.responseStatus) !== 200 || !out || json.quotaFinished) throw new Error("Translation failed: " + (json.responseDetails || json.responseStatus));
-  return out;
-}
-
-function splitByBytes(line, max = 480) {
-  const parts = [];
-  let cur = "";
-  for (const word of line.split(/\s+/).filter(Boolean)) {
-    const next = cur ? cur + " " + word : word;
-    if (bytes(next) <= max) { cur = next; continue; }
-    if (cur) parts.push(cur);
-    cur = "";
-    for (const ch of word) {
-      if (bytes(cur + ch) > max) { parts.push(cur); cur = ""; }
-      cur += ch;
-    }
-  }
-  if (cur) parts.push(cur);
-  return parts;
-}
-
-async function translateText(fullText, from, to) {
-  const out = [];
-  for (const line of fullText.split("\n")) {
-    const done = [];
-    for (const part of splitByBytes(line)) done.push(await translateChunk(part, from, to));
-    out.push(done.join(" "));
-  }
-  return out.join("\n");
-}
-
-async function buildTranslations(data) {
-  const from = data.lang || "ar";
-  const translations = {};
-  for (const target of TARGET_LANGS) {
-    if (target === from) continue;
-    try {
-      const [title, summary, body] = await Promise.all([
-        translateText(data.title, from, target),
-        translateText(data.summary, from, target),
-        translateText(data.body, from, target)
-      ]);
-      translations[target] = { title, summary, body };
-    } catch (e) {
-      console.warn(`فشلت الترجمة إلى ${target}:`, e);
-    }
-  }
-  return translations;
-}
-
 /* ========= 4. المحتوى الثابت ========= */
 const DEFAULTS = [];
 
@@ -386,7 +265,6 @@ const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const CATS = {article:["analysis","dossier","opinion"], news:["statement","followup"]};
 const state = {lang:"ar", filter:"all", admin:false, posts:[], loading:false, editing:null, reading:null};
-let fb = null;
 
 try { const s = localStorage.getItem("edma-lang"); if (I18N[s]) state.lang = s; } catch {}
 const t = k => I18N[state.lang][k] ?? k;
@@ -408,19 +286,6 @@ const observer = (!reduced && "IntersectionObserver" in window)
   : null;
 if (observer) document.documentElement.classList.add("js");
 const reveal = n => observer && observer.observe(n);
-
-/* ========= صور الأخبار: مخزنة في newsImages وتُحمَّل عند ظهورها فقط ========= */
-const imageCache = new Map();
-function loadImage(id){
-  if (!imageCache.has(id)) imageCache.set(id, fb.getDoc(fb.doc(fb.db,"newsImages",id))
-    .then(d => d.data()?.data || "")
-    .catch(ex => { console.error(ex); imageCache.delete(id); return ""; }));
-  return imageCache.get(id);
-}
-const lazy = "IntersectionObserver" in window
-  ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ lazy.unobserve(e.target); fillImage(e.target); } }), {rootMargin:"300px"})
-  : null;
-async function fillImage(img){ const src = await loadImage(img.dataset.id); if (src) img.src = src; }
 
 /* ========= 6. العرض ========= */
 function view(p){
@@ -461,17 +326,11 @@ function card(raw){
   if (p.type === "news" && p.hasImage){
     c.classList.add("photo");
     const img = el("img","shot"); img.alt = p.title; img.dataset.id = p.id;
-    lazy ? lazy.observe(img) : fillImage(img);
+    img.src = p.image; img.loading = "lazy";
     open.append(img, meta);
   } else open.append(meta, content, el("span","more",t("readMore")));
   open.onclick = () => openReader(raw);
   c.append(open);
-  if (state.admin && !raw.isDefault){
-    const tools = el("div","tools");
-    const edit = el("button","",t("edit")); edit.onclick = () => openEditor(raw.type, raw);
-    const del = el("button","del",t("del")); del.onclick = () => removePost(raw);
-    tools.append(edit, del); c.append(tools);
-  }
   reveal(c);
   return c;
 }
@@ -506,7 +365,7 @@ function openReader(raw){
   $(".r-mark").hidden = !p.body;
   const pic = $("#rImage");
   pic.hidden = true; pic.removeAttribute("src"); pic.alt = p.title; pic.dataset.id = p.hasImage ? p.id : "";
-  if (p.type === "news" && p.hasImage) loadImage(p.id).then(src => { if (src && pic.dataset.id === p.id){ pic.src = src; pic.hidden = false; } });
+  if (p.type === "news" && p.hasImage){ pic.src = p.image; pic.hidden = false; }
   $("#rContent").lang = p.lang;
   $("#rContent").dir = dirOf(p.lang);
   $("#reader").showModal();
@@ -524,201 +383,26 @@ $$("dialog").forEach(d => {
 });
 
 /* ========= 8. الإدارة والنشر ========= */
-function fillCategories(type, selected){
-  const sel = $("#postForm").elements.category;
-  sel.replaceChildren(...CATS[type].map(c => { const o = el("option","",t(c)); o.value = c; return o; }));
-  if (CATS[type].includes(selected)) sel.value = selected;
-}
-let picked = "";
-function typeFields(){
-  const f = $("#postForm").elements, news = f.type.value === "news";
-  $("#imageField").hidden = !news;
-  $("#preview").hidden = !news || !$("#preview").getAttribute("src");
-  f.summary.required = f.body.required = !news;
-}
-// تصغير الصورة وضغطها لتناسب قاعدة البيانات المجانية
-async function compress(file){
-  const url = URL.createObjectURL(file);
-  try {
-    const img = new Image(); img.src = url; await img.decode();
-    for (let width = Math.min(1080, img.naturalWidth); width > 200; width = Math.round(width * .8)){
-      const canvas = document.createElement("canvas");
-      canvas.width = width; canvas.height = Math.round(img.naturalHeight * width / img.naturalWidth);
-      const ctx = canvas.getContext("2d");
-      ctx.fillStyle = "#fff"; ctx.fillRect(0,0,canvas.width,canvas.height);
-      ctx.drawImage(img,0,0,canvas.width,canvas.height);
-      for (const q of [.85,.75,.65]){
-        const data = canvas.toDataURL("image/jpeg", q);
-        if (data.length < 400000) return data;
-      }
-    }
-    throw new Error("image too large");
-  } finally { URL.revokeObjectURL(url); }
-}
-function openEditor(type, post){
-  if (!state.admin) return;
-  const form = $("#postForm"), f = form.elements;
-  form.reset();
-  form.querySelector(".err").textContent = "";
-  state.editing = post ? post.id : null;
-  f.type.value = post?.type ?? type;
-  fillCategories(f.type.value, post?.category);
-  picked = "";
-  const preview = $("#preview"); preview.removeAttribute("src");
-  if (post?.hasImage) loadImage(post.id).then(src => { if (src && !picked && state.editing === post.id){ preview.src = src; typeFields(); } });
-  typeFields();
-  f.lang.value = post?.lang ?? "ar";
-  for (const k of ["title","summary","body"]) f[k].value = post?.[k] ?? "";
-  $("#editorTitle").textContent = t(post ? "editPost" : "newPost");
-  form.querySelector("[type=submit]").textContent = t(post ? "save" : "publish");
-  $("#editor").showModal();
-}
-$("#postForm").elements.type.onchange = e => { fillCategories(e.target.value); typeFields(); };
-$("#postForm").elements.image.onchange = async e => {
-  const file = e.target.files[0], err = $("#postForm .err");
-  picked = ""; err.textContent = "";
-  $("#preview").removeAttribute("src"); typeFields();
-  if (!file) return;
-  const btn = $("#postForm [type=submit]"); btn.disabled = true;
-  try { picked = await compress(file); $("#preview").src = picked; typeFields(); }
-  catch (ex) { console.error(ex); err.textContent = t("badImage"); }
-  finally { btn.disabled = false; }
-};
-$$("[data-add]").forEach(b => b.onclick = () => openEditor(b.dataset.add));
-
-$("#postForm").onsubmit = async e => {
-  e.preventDefault();
-  if (!fb || !state.admin) return;
-  const form = e.target, f = form.elements, btn = form.querySelector("[type=submit]"), err = form.querySelector(".err");
-  const data = {
-    type: f.type.value,
-    category: f.category.value,
-    lang: f.lang.value,
-    title: f.title.value.trim(),
-    summary: f.summary.value.trim(),
-    body: f.body.value.trim()
-  };
-  const old = state.posts.find(p => p.id === state.editing);
-  const hasImage = data.type === "news" && (!!picked || !!old?.hasImage);
-  if (data.type === "news" && !hasImage){ err.textContent = t("imageRequired"); return; }
-  if (!data.title || (data.type === "article" && (!data.summary || !data.body))){ err.textContent = t("error"); return; }
-
-  const oldLabel = btn.textContent;
-  btn.disabled = true;
-  btn.textContent = t("translating");
-  err.textContent = "";
-
-  try {
-    const translations = await buildTranslations(data);
-    const payload = { ...data, translations, hasImage };
-    // المنشور وصورته يُحفظان معًا أو لا يُحفظ أي منهما
-    const batch = fb.writeBatch(fb.db);
-    const ref = state.editing ? fb.doc(fb.db,"posts",state.editing) : fb.doc(fb.collection(fb.db,"posts"));
-    if (state.editing) batch.update(ref, {...payload, updatedAt:fb.serverTimestamp()});
-    else batch.set(ref, {...payload, createdAt:fb.serverTimestamp()});
-    const imageRef = fb.doc(fb.db,"newsImages",ref.id);
-    if (hasImage && picked){ batch.set(imageRef, {data:picked}); imageCache.set(ref.id, Promise.resolve(picked)); }
-    else if (!hasImage && old?.hasImage) batch.delete(imageRef);
-    try { await batch.commit(); }
-    catch (ex) { imageCache.delete(ref.id); throw ex; }
-    $("#editor").close();
-    const complete = TARGET_LANGS.every(l => l === data.lang || translations[l]);
-    toast(!complete ? "partial" : state.editing ? "saved" : "published");
-  } catch (ex) {
-    console.error(ex);
-    err.textContent = t("error") + (ex.code ? " (" + ex.code + ")" : "");
-  } finally {
-    btn.disabled = false;
-    btn.textContent = oldLabel;
-  }
-};
-
-async function removePost(p){
-  if (!fb || !state.admin || !confirm(t("confirmDel"))) return;
-  try {
-    const batch = fb.writeBatch(fb.db);
-    batch.delete(fb.doc(fb.db,"posts",p.id));
-    if (p.hasImage) batch.delete(fb.doc(fb.db,"newsImages",p.id));
-    await batch.commit();
-    imageCache.delete(p.id);
-    toast("deleted");
-  }
-  catch (ex) { console.error(ex); toast("error"); }
-}
-
-function setAdmin(on){
-  state.admin = on;
-  $("#adminBar").hidden = !on;
-  $$("[data-add]").forEach(b => { b.hidden = !on; });
-  if (!on) $("#editor").close();
-  render();
-}
-
-$("#adminLink").onclick = () => {
-  if (state.admin){ scrollTo({top:0}); return; }
-  if (!fb){ toast("noConfig"); return; }
-  $("#loginForm").reset();
-  $("#loginForm .err").textContent = "";
-  $("#loginDlg").showModal();
-};
-$("#loginForm").onsubmit = async e => {
-  e.preventDefault();
-  const form = e.target, err = form.querySelector(".err"), btn = form.querySelector("[type=submit]");
-  const email = form.elements.email.value.trim().toLowerCase();
-  if (email !== ADMIN_EMAIL){ err.textContent = t("notAdmin"); return; }
-  btn.disabled = true; err.textContent = "";
-  try {
-    const {user} = await fb.signInWithEmailAndPassword(fb.auth, email, form.elements.password.value);
-    if (!user.emailVerified){
-      await fb.sendEmailVerification(user);
-      await fb.signOut(fb.auth);
-      err.textContent = t("verify");
-      return;
-    }
-    $("#loginDlg").close();
-    toast("loginOk");
-  } catch (ex) { console.error(ex); err.textContent = t("loginFail"); }
-  finally { btn.disabled = false; }
-};
-$("#logoutBtn").onclick = () => fb && fb.signOut(fb.auth);
-
-/* ========= 9. Firebase ========= */
-async function initFirebase(){
-  if (Object.values(firebaseConfig).some(v => !v || v.includes("YOUR_"))) return;
+/* ========= 9. قراءة الأخبار من posts.json ========= */
+async function loadPosts(){
   state.loading = true; render();
-  const fail = ex => { console.error(ex); state.loading = false; render(); toast("loadFail"); };
-  const timer = setTimeout(() => { if (state.loading){ state.loading = false; render(); } }, 8000);
   try {
-    const [app, auth, store] = await Promise.all([
-      import(SDK + "firebase-app.js"), import(SDK + "firebase-auth.js"), import(SDK + "firebase-firestore.js")
-    ]);
-    const instance = app.initializeApp(firebaseConfig);
-    fb = {...auth, ...store, auth:auth.getAuth(instance), db:store.getFirestore(instance)};
-
-    fb.onAuthStateChanged(fb.auth, user => setAdmin(!!user && user.email === ADMIN_EMAIL && user.emailVerified));
-
-    fb.onSnapshot(fb.query(fb.collection(fb.db,"posts"), fb.orderBy("createdAt","desc")), snap => {
-      clearTimeout(timer);
-      state.posts = snap.docs.map(d => {
-        const x = d.data({serverTimestamps:"estimate"});
-        const type = CATS[x.type] ? x.type : "article";
-        return {
-          id: d.id,
-          type,
-          category: CATS[type].includes(x.category) ? x.category : CATS[type][0],
-          lang: I18N[x.lang] ? x.lang : "ar",
-          title: String(x.title ?? ""),
-          summary: String(x.summary ?? ""),
-          body: String(x.body ?? ""),
-          translations: x.translations || {},
-          hasImage: x.hasImage === true,
-          date: x.createdAt?.toDate?.() ?? null
-        };
-      });
-      state.loading = false;
-      render();
-    }, fail);
-  } catch (ex) { fail(ex); }
+    const res = await fetch("posts.json", {cache:"no-cache"});
+    if (!res.ok) throw new Error(res.status);
+    state.posts = (await res.json()).map((x, i) => {
+      const type = CATS[x.type] ? x.type : "news";
+      return {
+        id: String(i), type,
+        category: CATS[type].includes(x.category) ? x.category : CATS[type][0],
+        lang: I18N[x.lang] ? x.lang : "ar",
+        title: x.title || "", summary: x.summary || "", body: x.body || "",
+        translations: x.translations || {},
+        image: x.image || "", hasImage: !!x.image,
+        date: x.date ? new Date(x.date + "T12:00:00") : null
+      };
+    }).sort((a, b) => (b.date || 0) - (a.date || 0));
+  } catch (ex) { console.error(ex); toast("loadFail"); }
+  state.loading = false; render();
 }
 
 /* ========= 10. التفاعلات العامة ========= */
@@ -758,7 +442,7 @@ $("#year").textContent = new Date().getFullYear();
 $$(".reveal").forEach(reveal);
 setLang(state.lang);
 onScroll();
-initFirebase();
+loadPosts();
 </script>
 <noscript><p style="text-align:center;padding:20px">يرجى تفعيل JavaScript لعرض الموقع. / Please enable JavaScript.</p></noscript>
 </body>
